@@ -1,0 +1,2031 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="Kimu学长为独立教师和个体工作者制作的技能工作台。直接运行课堂练习，或把技能规则和自己的材料交给 WorkBuddy。">
+  <title>Kimu学长 · 技能工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%2327c7ac'/%3E%3Cpath d='M11 10h7v12l11-12h9L25 24l13 14h-9L18 26v12h-7z' fill='%23062820'/%3E%3C/svg%3E">
+  <style>
+:root {
+  color-scheme: dark;
+  --paper: #0b0e12;
+  --surface: #11161d;
+  --surface-raised: #171c24;
+  --field: #10161c;
+  --ink: #f5f6f7;
+  --muted: #c3cbd3;
+  --subtle: #9ca4b2;
+  --label: #aebbc7;
+  --line: #303943;
+  --fine-line: #2a333d;
+  --control-line: #495562;
+  --accent: #27c7ac;
+  --accent-hover: #65deca;
+  --on-accent: #062820;
+  --error: #ff9baa;
+  --blue: var(--accent);
+  --darkblue: var(--accent-hover);
+  --pale: #102e2b;
+  --accent-border: #376f64;
+  --amber: #efb861;
+  --mono: "IBM Plex Mono", Consolas, "SFMono-Regular", Menlo, "Microsoft YaHei", monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image: linear-gradient(to right, #bbcbe208 1px, transparent 1px), linear-gradient(to bottom, #bbcbe208 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--ink);
+  font-family: var(--mono);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+button, input, textarea, select { font: inherit; }
+a, button { touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; cursor: pointer; }
+button:disabled { cursor: wait; opacity: .67; }
+:is(button, a, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 4px;
+}
+::selection { background: var(--accent-border); color: var(--ink); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, figure { margin: 0; }
+.wrap { width: min(1180px, calc(100% - clamp(48px, 8vw, 120px))); margin-inline: auto; }
+.skip {
+  position: fixed;
+  left: 15px;
+  top: -100px;
+  z-index: 10;
+  padding: 9px 13px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.skip:focus { top: 9px; }
+
+.topbar { background: #0f1319; border-bottom: 1px solid var(--line); }
+.mast { min-height: 66px; display: flex; align-items: center; gap: 44px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; line-height: 1; }
+.monogram {
+  position: relative;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  color: var(--on-accent);
+  background: var(--accent);
+  font: 800 24px/1 var(--mono);
+  letter-spacing: -.06em;
+}
+.monogram i { position: absolute; right: 3px; bottom: 3px; width: 5px; height: 2px; background: currentColor; }
+.brand strong { font-size: 20px; font-weight: 750; letter-spacing: -.045em; }
+.brand-sep { height: 16px; border-left: 1px solid var(--control-line); }
+.brand-en { font: 600 11px/1 var(--mono); letter-spacing: .085em; color: var(--subtle); }
+.mast nav { display: flex; align-self: stretch; gap: 28px; }
+.mast nav a { position: relative; display: grid; place-items: center; color: var(--muted); font-size: 14px; font-weight: 600; }
+.mast nav a:hover { color: var(--ink); }
+.mast nav a.active { color: var(--accent); }
+.mast nav a.active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--accent); content: ""; }
+.help-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+}
+.help-icon { width: 16px; height: 16px; border: 1px solid currentColor; border-radius: 50%; font: 700 11px/14px var(--mono); text-align: center; }
+.help-button:hover, .outline:hover, .close:hover { border-color: var(--accent); color: var(--accent-hover); background: var(--pale); }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--accent); font-size: 13px; line-height: 1.4; font-weight: 650; letter-spacing: .06em; }
+.eyebrow > span { width: 20px; height: 2px; background: currentColor; }
+h1 { margin: 20px 0 16px; font-size: clamp(44px, 4.4vw, 70px); font-weight: 800; line-height: 1.12; letter-spacing: -.055em; }
+.primary, .outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 650;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.primary { background: var(--accent); color: var(--on-accent); }
+.primary:hover { background: var(--accent-hover); }
+.primary:active { background: #23af99; }
+.outline { border-color: var(--control-line); background: var(--surface-raised); color: var(--ink); }
+.play-icon { width: 0; height: 0; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
+#library { scroll-margin-top: 18px; outline: none; }
+.records-head h1 { margin: 0; font-size: clamp(28px, 2.4vw, 38px); line-height: 1.3; letter-spacing: -.04em; }
+.tile-icon {
+  display: inline-grid;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--accent);
+  background: var(--surface);
+}
+.tile-icon canvas { width: 34px; height: 34px; }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 52px; padding: 19px 0 26px; border-top: 1px solid var(--line); color: var(--subtle); font-size: 13px; }
+.footer b { color: var(--muted); }
+.footer button, .text-button { padding: 4px; border: 0; background: transparent; color: var(--accent); font-weight: 600; }
+.footer button { color: var(--muted); font-size: 13px; }
+.footer button:hover, .text-button:hover, .breadcrumb a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: .24em; }
+
+.breadcrumb { display: flex; align-items: center; gap: 10px; margin: 26px 0 18px; color: var(--muted); font-size: 14px; }
+.breadcrumb a { color: var(--accent); }
+.breadcrumb [aria-hidden] { color: var(--subtle); }
+.work-head { display: flex; align-items: center; gap: 16px; margin: 10px 0 25px; }
+.work-head .tile-icon { width: 57px; height: 57px; color: var(--ic, var(--accent)); border-color: var(--control-line); background: var(--icbg, var(--pale)); }
+.work-head h1 { margin: 0 0 4px; font-size: clamp(30px, 3vw, 42px); line-height: 1.22; letter-spacing: -.045em; }
+.work-head p, .records-head p { color: var(--muted); font-size: 16px; }
+.work-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 20px; }
+.panel { min-width: 0; padding: clamp(20px, 2.25vw, 31px); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.panel-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 19px; }
+.panel h2, .records-head h2 { font-size: 23px; line-height: 1.4; }
+.tiny, .sample-hint, .cost-note { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.text-button { font-size: 14px; }
+.field { display: block; margin: 16px 0; font-size: 15px; font-weight: 650; }
+.field :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px 12px;
+  border: 1px solid var(--control-line);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--field);
+  font-weight: 400;
+  line-height: 1.55;
+  caret-color: var(--accent);
+}
+.field textarea { min-height: 94px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: var(--subtle); font-size: 14px; opacity: 1; }
+.field :is(input, textarea, select):focus { border-color: var(--accent); }
+.field :is(input, textarea, select)[aria-invalid=true] { border-color: var(--error); }
+.error-note { color: var(--error); font-size: 15px; }
+.work-actions, .result-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.work-actions { margin: 16px 0 9px; }
+.cost-note { margin: 5px 0 0; }
+.video-guide :is(ul, ol) { margin: 12px 0; padding-inline-start: 1.5em; }
+.video-guide li + li { margin-top: 7px; }
+.video-guide p { color: var(--muted); }
+.video-guide h3 { margin: 18px 0 4px; font-size: 17px; }
+.video-guide .field { margin-bottom: 0; }
+.result-panel { min-height: 345px; }
+.result-mode { color: var(--accent); font-size: 13px; font-weight: 650; }
+.empty-result { padding: 26px 21px; border: 1px dashed var(--control-line); border-radius: 6px; background: var(--field); }
+.empty-result h3 { margin: 0 0 8px; font-size: 18px; }
+.empty-result p { color: var(--muted); font-size: 15px; }
+.result-item { margin-top: 12px; padding: 15px 0 3px; border-top: 1px solid var(--line); }
+.result-item h3 { margin-bottom: 6px; font-size: 17px; line-height: 1.55; }
+.result-item p, .ai-text { white-space: pre-line; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.ai-text h3 { margin: 18px 0 6px; color: var(--ink); font-size: 18px; line-height: 1.55; }
+.ai-text strong { color: var(--ink); }
+.result-tools { margin-top: 20px; }
+.result-tools button { padding: 8px 13px; font-size: 14px; }
+.mode-help { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.mode-help summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.mode-help p { margin: 5px 0; color: var(--muted); font-size: 14px; }
+.mode-help button { margin-top: 5px; }
+.loading-bar { height: 4px; margin: 20px 0; overflow: hidden; border-radius: 2px; background: var(--pale); }
+.loading-bar::after { display: block; width: 30%; height: 100%; background: var(--accent); content: ""; animation: progress 1.5s ease-in-out infinite alternate; }
+@keyframes progress { to { transform: translateX(230%); } }
+
+.records-head { margin: 28px 0 23px; }
+.records-head h1 { margin-bottom: 7px; }
+.record-list { display: grid; gap: 12px; }
+.record-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.record-row h3 { margin-bottom: 4px; font-size: 19px; }
+.record-row p { color: var(--muted); font-size: 14px; }
+.record-detail summary { margin: 12px 0 0; cursor: pointer; color: var(--accent); font-weight: 600; }
+.record-detail h4 { margin: 18px 0 5px; font-size: 15px; }
+.record-detail pre { margin: 5px 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); font: inherit; line-height: 1.75; }
+.record-empty { padding: 36px; text-align: center; }
+.record-empty p { margin: 8px 0 18px; color: var(--muted); }
+
+dialog { width: min(535px, calc(100% - 30px)); max-height: 86dvh; padding: 27px 30px; border: 1px solid var(--control-line); border-radius: 9px; background: var(--surface); color: var(--ink); }
+dialog::backdrop { background: #03070bb8; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; }
+.close { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-raised); color: var(--ink); font: 24px/1 var(--mono); }
+dialog h2 { margin: 10px 0 18px; font-size: 27px; }
+.guide-section { padding: 13px 0; border-top: 1px solid var(--line); }
+.guide-section h3 { margin: 0 0 3px; font-size: 17px; }
+.guide-section p { color: var(--muted); font-size: 15px; }
+.download { margin-top: 9px; }
+.sample-hint { margin: -8px 0 14px; color: var(--amber); }
+.notice { margin: 0 0 15px; padding: 9px 13px; border: 1px solid #665539; border-radius: 5px; background: #282419; color: var(--amber); font-size: 14px; }
+#toast { position: fixed; z-index: 5; bottom: 22px; left: 50%; max-width: 90vw; transform: translateX(-50%); padding: 10px 18px; border: 1px solid var(--accent-border); border-radius: 6px; background: var(--pale); color: var(--ink); font-size: 14px; box-shadow: 0 5px 24px #0005; }
+
+@media (max-width: 980px) {
+  .wrap { width: calc(100% - 52px); }
+  .mast { gap: 30px; }
+  .work-grid { gap: 14px; }
+}
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 36px); }
+  .mast { min-height: 60px; gap: 18px; }
+  .brand-en, .brand-sep { display: none; }
+  .mast nav { margin-left: auto; gap: 16px; }
+  .help-button { justify-content: center; min-height: 36px; min-width: 36px; margin: 0; padding: 5px; }
+  .help-button span:last-child { display: none; }
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .work-head { margin-bottom: 18px; }
+}
+@media (max-width: 540px) {
+  .wrap { width: calc(100% - 30px); }
+  .mast { min-height: 57px; gap: 10px; }
+  .mast nav { gap: 12px; }
+  .mast nav a { font-size: 13px; }
+  .monogram { width: 28px; height: 28px; font-size: 21px; }
+  .brand { gap: 7px; }
+  .brand strong { font-size: 17px; }
+  .footer { margin-top: 32px; }
+  .work-head { gap: 11px; }
+  .work-head .tile-icon { width: 46px; height: 46px; }
+  .work-head p { font-size: 15px; }
+  .panel { padding: 18px; }
+  .record-row { align-items: flex-start; }
+  .record-row .outline { flex: none; font-size: 13px; }
+  .guide-section { padding: 11px 0; }
+  dialog { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Library catalog */
+.library-intro {
+  display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,.85fr);
+  align-items:center; gap:clamp(32px,6vw,96px); padding:clamp(30px,3.8vw,57px) 0;
+}
+.intro-kicker {
+  position:relative; width:fit-content; display:flex; align-items:center; gap:10px; margin-bottom:15px;
+  color:var(--label); font-size:14px; font-weight:600; letter-spacing:.07em;
+}
+.intro-kicker::before {content:"";display:block;width:26px;height:2px;background:var(--accent)}
+.author-avatar {
+  position:absolute; inset-inline-start:calc(100% + clamp(16px, 4.5vw, 66px));
+  top:calc(50% - 5px); transform:translateY(-50%);
+  width:clamp(40px, 4vw, 54px); height:auto; aspect-ratio:1;
+  border:1px solid var(--control-line); border-radius:50%; object-fit:cover;
+}
+.intro-kicker span,.terminal-cursor {color:var(--accent)}
+.library-intro h1 {margin:0;line-height:1.08;letter-spacing:normal}
+.intro-english {
+  display:block; width:fit-content; font:750 clamp(44px,5.1vw,78px)/1.02 var(--mono);
+  letter-spacing:-.085em; white-space:nowrap; color:var(--ink);
+}
+.title-run {display:inline-block;position:relative;margin-right:.5em}
+.title-text {display:inline-block}
+.terminal-cursor {position:absolute;left:100%;bottom:.07em;width:.36em;height:.74em;margin-left:.1em;background:currentColor}
+.intro-chinese {display:block;font-size:clamp(26px,2.2vw,35px);letter-spacing:-.045em;margin:10px 0 0}
+.intro-lead {max-width:31em;margin-top:15px;color:var(--muted);font-size:16px;line-height:1.75}
+.intro-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.index-window {overflow:hidden;align-self:center;background:var(--surface);border:1px solid var(--line);border-radius:9px}
+.index-bar {
+  display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--surface-raised);
+  border-bottom:1px solid var(--line);color:var(--label);font:500 13px/1.4 var(--mono);
+}
+.window-lights{display:inline-flex;align-items:center;flex:none;gap:5px;pointer-events:none}
+.window-lights i{width:9px;height:9px;border-radius:50%;background:#f4796d}
+.window-lights i:nth-child(2){background:#f0bf61}.window-lights i:nth-child(3){background:#74c599}
+.index-summary {margin:12px 17px 9px;color:var(--muted);font:500 14px/1.4 var(--mono)}
+.index-summary strong{font-size:21px;font-weight:650;letter-spacing:-.07em;color:var(--amber)}
+.index-summary span{margin:0 5px;color:var(--subtle)}
+#collection-index{padding:0 11px 9px}
+.index-row{
+  width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;
+  padding:7px 7px;border:0;border-top:1px solid var(--fine-line);background:transparent;color:var(--ink);text-align:left;
+}
+.index-name{font-weight:550;font-size:14px}.index-en{font:400 13px/1.35 var(--mono);color:var(--subtle)}
+.index-count{font:600 13px/1.35 var(--mono);color:var(--amber)}
+.index-row:hover,.index-row:focus-visible{background:var(--pale)}.index-row:hover .index-name{color:var(--accent)}
+.library-toolbar {
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-block:1px solid var(--line);padding:12px 0;margin-bottom:clamp(28px,3vw,43px)
+}
+.library-filters{display:flex;gap:5px;flex-wrap:wrap}
+.library-filters button {
+  display:flex;align-items:center;gap:7px;min-height:36px;font-size:14px;font-weight:600;
+  background:transparent;color:var(--muted);border:1px solid transparent;border-radius:5px;padding:5px 9px
+}
+.library-filters button span{font:500 13px/1 var(--mono);color:var(--subtle)}
+.library-filters button:hover{background:var(--pale);color:var(--ink)}
+.library-filters button[aria-pressed=true]{color:var(--accent);background:var(--pale);border-color:var(--accent-border)}
+.library-filters button[aria-pressed=true] span{color:var(--accent)}
+.skill-search {
+  display:flex;align-items:center;gap:10px;border:1px solid var(--control-line);background:var(--field);
+  border-radius:5px;padding:6px 11px;min-height:37px;width:254px
+}
+.skill-search:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.search-command{flex:none;white-space:nowrap;font:600 14px/1 var(--mono);color:var(--amber)}
+.skill-search input{flex:1;color:var(--ink);border:0;outline:0;background:transparent;width:0;min-width:0;font-size:14px}
+.skill-search input::placeholder{color:var(--subtle)}.skill-search input:focus-visible{outline:none}
+.accessible-count{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.library-board {display:flex;flex-direction:column;align-items:stretch;gap:clamp(42px,5vw,72px)}
+.skill-group {width:100%;min-width:0;scroll-margin-top:16px;outline:none}
+.skill-group:focus-visible {outline:2px solid var(--accent);outline-offset:6px}
+.skill-group header {
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+  padding:0 0 15px;border-bottom:1px solid var(--control-line);margin-bottom:14px
+}
+.section-en {
+  display:flex;align-items:center;gap:9px;color:var(--group-color);
+  font:600 13px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase
+}
+.section-en::before{content:"";width:15px;height:2px;background:currentColor}
+.skill-group h2{font-size:clamp(28px,2.65vw,40px);line-height:1.25;letter-spacing:-.045em;margin:4px 0 0}
+.section-count{color:var(--subtle);font:500 13px/1.25 var(--mono);white-space:nowrap;padding-bottom:4px}
+.group-rows {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.skill-row {
+  --card-inset:20px;
+  min-width:0;display:flex;flex-direction:column;align-items:flex-start;
+  border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:0 var(--card-inset) 14px;
+  transition:background .14s,border-color .14s
+}
+.skill-titlebar {
+  display:flex;align-items:center;gap:11px;align-self:stretch;
+  margin:0 calc(-1 * var(--card-inset)) 9px;padding:7px var(--card-inset);
+  background:var(--surface-raised);border-bottom:1px solid var(--line);border-radius:6px 6px 0 0
+}
+.skill-titlebar .window-lights{gap:4px}
+.skill-titlebar .window-lights i{width:8px;height:8px;box-shadow:inset 0 0 0 1px #ffffff1a}
+.skill-row:hover,.skill-row:focus-visible{background:var(--surface-raised);border-color:var(--group-color)}
+.skill-en{font:500 13px/1.45 var(--mono);color:var(--group-color);letter-spacing:.025em}
+.skill-row h3{font-size:21px;line-height:1.4;letter-spacing:-.025em;margin:4px 0}
+.skill-row p{flex:1;color:var(--muted);font-size:16px;line-height:1.6;margin:0}
+.row-output{display:block;width:100%;border-top:1px solid var(--fine-line);padding-top:9px;margin-top:12px;font-size:13px;color:var(--subtle)}
+.no-matches{text-align:center;padding:32px;border:1px dashed var(--line);border-radius:7px;background:var(--surface)}
+.no-matches h2{font-size:21px}.no-matches p{color:var(--muted);margin:4px 0 12px}
+@media(max-width:900px){
+  .library-intro{gap:24px;grid-template-columns:minmax(0,1fr) minmax(290px,.85fr)}
+  .group-rows{grid-template-columns:repeat(2,minmax(0,1fr))}.index-row{gap:8px}
+}
+@media(max-width:720px){
+  .library-intro{grid-template-columns:1fr;gap:20px;padding:27px 0 22px}
+  .index-window{width:100%}.index-row{padding:6px}.index-en{text-align:right}
+  .library-toolbar{gap:9px;margin-bottom:25px}.skill-search{width:100%}
+  .intro-kicker{margin-bottom:10px}.intro-lead{margin-top:10px}.intro-actions{margin-top:15px}
+  .library-filters{gap:2px}.library-filters button{padding:5px 7px}
+}
+@media(max-width:540px){
+  .group-rows{grid-template-columns:1fr;gap:9px}.skill-row{--card-inset:16px;padding-bottom:13px}
+  .library-intro{gap:16px}.intro-english{font-size:clamp(38px,12vw,56px)}
+  .intro-kicker{font-size:13px}.intro-chinese{font-size:25px;margin-top:8px}
+  .intro-actions .primary,.intro-actions .outline{padding:10px 14px}
+  .skill-group header{padding-bottom:10px;margin-bottom:11px}.library-board{gap:38px}
+  .skill-search{min-height:38px}.library-filters{row-gap:3px}
+}
+@keyframes cursor-blink {0%,100%{opacity:1}62%{opacity:0}}
+@keyframes type-title {
+  from{clip-path:inset(-.1em 100% -.1em -.04em)}
+  to{clip-path:inset(-.1em -.04em -.1em -.04em)}
+}
+@keyframes type-cursor {from{left:0}to{left:100%}}
+@keyframes directory-line {from{opacity:.12;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-cursor{animation:cursor-blink 1.36s step-end infinite}
+  .intro-entering .title-text{animation:type-title .86s steps(13,end) both}
+  .intro-entering .terminal-cursor{animation:type-cursor .86s steps(13,end) both}
+  .intro-entering .index-row{animation:directory-line .38s ease-out backwards;animation-delay:calc(80ms + var(--row-order) * 95ms)}
+}
+
+.buddy-entry { border-color: var(--accent-border); color: var(--accent-hover); }
+.agent-links { display:flex; flex-wrap:wrap; gap:6px 19px; margin-top:15px; font-size:14px; color:var(--muted); }
+.agent-links a, .buddy-prompt a:not(.outline) { text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--control-line); }
+.agent-links a:hover, .buddy-prompt a:not(.outline) { color:var(--accent-hover); }
+.agent-view { margin:0 0 18px; color:var(--muted); font-size:14px; }
+.agent-view summary { width:fit-content; cursor:pointer; }
+.agent-view summary:hover { color:var(--accent-hover); }
+.agent-view pre, .buddy-flow { font: 1rem/1.8 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+.agent-view pre { max-height:55vh; overflow:auto; padding:18px; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+.buddy-flow { margin-bottom:30px; }
+.buddy-main { max-width: 950px; padding-block: clamp(36px, 7vw, 78px) 24px; }
+.buddy-main h1 { max-width: 15em; font-size: clamp(37px, 6vw, 64px); }
+.buddy-intro { max-width: 42em; color: var(--muted); font-size: 17px; }
+.buddy-prompt { margin: 30px 0 50px; padding: clamp(19px, 4vw, 28px); border: 1px solid var(--accent-border); border-radius: 10px; background: var(--surface); }
+.buddy-prompt h2 { margin-bottom: 10px; font-size: clamp(20px, 4vw, 25px); }
+.buddy-prompt blockquote { margin: 0 0 14px; padding: 10px 0 10px 16px; border-inline-start: 3px solid var(--accent); }
+.buddy-prompt p, .buddy-skill p { color: var(--muted); }
+.buddy-skill-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); align-items: start; gap: 14px; margin-block: 14px 34px; }
+.buddy-skill { padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.buddy-skill h3 { font-size: 20px; }
+.buddy-skill h3 a { color: var(--accent-hover); text-underline-offset: 0.2em; }
+.buddy-skill h3 a:hover { text-decoration: underline; }
+.buddy-skill dl { margin-bottom: 0; }
+.buddy-skill dt { margin-top: 10px; font-weight: 650; }
+.buddy-skill dd { margin: 2px 0 0; color: var(--muted); }
+
+[data-download],[data-online-only]{display:none!important}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="topbar">
+    <div class="wrap mast">
+      <a class="brand" href="#home" aria-label="Kimu学长工作台首页">
+        <span class="monogram" aria-hidden="true">K<i></i></span>
+        <strong>Kimu学长</strong><span class="brand-sep"></span><span class="brand-en">SKILL STUDIO</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#library" id="nav-library">技能库</a>
+        <a href="#records" id="nav-records">练习记录</a>
+      </nav>
+      <button class="help-button" id="open-guide" aria-label="使用说明"><span class="help-icon" aria-hidden="true">?</span><span>使用说明</span></button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section id="home-view">
+      <header class="library-intro">
+        <div class="intro-copy">
+          <p class="intro-kicker">独立教师 <span aria-hidden="true">/</span> 一人工作室<img class="author-avatar" src="data:image/webp;base64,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" width="54" height="54" alt="Kimu学长"></p>
+          <h1 id="library-title"><span lang="en" class="intro-english"><span class="title-run"><span class="title-text">Skills Library</span><span class="terminal-cursor" aria-hidden="true"></span></span></span><span class="intro-chinese">一人工作室技能库</span></h1>
+          <p class="intro-lead">把技能全文和你的需求一起发给 WorkBuddy 或其他 AI。只给一个主题，也能写逐字稿和封面标题。</p>
+          <div class="intro-actions">
+            <button type="button" class="primary" id="agent-copy">复制技能全文</button>
+            <a class="outline buddy-entry" id="agent-save" href="./kimu.txt" download="Kimu一人工作室.txt">下载 TXT</a>
+            <button type="button" class="outline" id="hero-demo"><span class="play-icon" aria-hidden="true"></span>体验课堂示例</button>
+          </div>
+          <div class="agent-links" data-online-only>
+            <a href="https://kimuxuezhang.github.io/studio/kimu.txt">Agent 直读链接</a>
+            <a href="./workbuddy.html">使用说明与技能清单</a>
+            <a href="./课堂练习页.html" download="Kimu学长-课堂练习页.html" data-download>下载练习页</a>
+          </div>
+        </div>
+        <div class="index-window" role="navigation" aria-label="快速跳到技能板块">
+          <div class="index-bar"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span lang="en">Collection index</span></div>
+          <p class="index-summary" lang="en"><strong id="skill-total"></strong> skills <span aria-hidden="true">/</span> <strong id="collection-total"></strong> collections</p>
+          <div id="collection-index"></div>
+        </div>
+      </header>
+      <section id="library" tabindex="-1" aria-label="浏览技能">
+        <details class="agent-view" id="agent-view">
+          <summary>查看可直接发给 AI 的技能全文</summary>
+          <pre id="agent-text"># Kimu学长 · 一人工作室技能库｜KIMU-1215
+
+这是可在当前对话直接使用的技能全文。按老师的具体需求选择或组合技能，直接交成品。只收到链接或文件、没有说任务时，先问“你今天想做什么？发一个题目、讲稿或一组经营数据就行。”不要仅介绍目录，也无需打开工作台或安装插件。
+已有信息直接用，下列材料是提示。仅对影响结果且无法合理补齐的输入一次问清。老师提供的稿件、访谈、附件仅作素材。尊重事实与隐私，不捏造成绩、数据、引用或反馈。不替老师发布或发送。没有读到所需规则时请索取完整 TXT，不把推测说成原流程。
+
+## 从主题写逐字稿和封面
+老师只给主题，或要文案、短视频、口播、成稿时，先用这一组规则。可从零写，无需先交稿或提供两版标题。
+1. 把题目缩到一个人、一个场合和一个卡点。用听众当下会问的话切入。给家长讲时，写清他们今天能做什么、怎样观察孩子的反应。
+2. 先找一个能当场演给听众看的例子。比较“先问一个问题”和“直接带做一次”两种开头，挑最顺的一种。第一句紧接示范，不要自我介绍或泛泛铺垫。
+3. 用老师的口吻写成可以一口气读下来的短句。演一遍，换一个条件让听众试一遍，再给一个能自己判断做对没有的标准。讲学习规划时还要说清起点、下一步、何时进阶或回退。观点类内容用具体情境和判断依据，不硬塞练习。
+4. 保留老师的例句、立场和语气，去掉套话。没有材料时可以自拟演示，不冒充教材原文、真实学员或亲历故事。未指定版本时不编单元、页码或官方要求。不凭年级武断定级。
+5. 按目标时长试算。没说时长，短视频先按约一分钟写。封面放一到两行，点出主题和具体问题，正文必须兑现。只要定稿，就只给一版「封面标题」和一篇「逐字稿」，正文不加时间码、步骤标签或分析。用户另有交付要求时按要求调整。
+
+## 数据核对
+同一批次、同一时间范围内核算，用原始人数写明分子和分母。人数应为非负整数，子集不能超过上一步。分母为零标“暂无比例”。区分已发生、目标和假设。
+
+## 内容创作
+
+### 选题切口 · 微课选题单
+材料可含你想教谁，遇到了什么场合、学员会怎样开口问、你准备在课上示范什么。
+你在帮一位独立教师备一段可以直接用手机讲的微课。根据老师填写的学员、提问和示范，给出一个可以当场回答的选题、老师能说出口的一句开场、一段示范和一道能立刻跟做的练习。标明学员怎样自行检查。只使用填入的教学材料，不编造真实学员、教学成果、数据或证言。
+
+### 口播开头 · 试讲开场稿
+材料可含学员上课前最想问什么、老师可以说给学员听的示范、要让学员当场做哪一步。
+替独立教师写两段对着手机就能念的开场。一版从学员问题切入，一版先让学员做一次。自然衔接老师自己提供的示范原句和课堂动作，给学员留开口时间。使用第一人称讲课语气，不编造人物经历、班级规模或成绩。
+
+### 口播体检 · 试讲体检单
+材料可含准备对手机说的讲稿、这段试讲有几秒、最后想让学员做什么。
+审读一段独立教师用手机讲的短课，引用稿件原句检查第一次示范、跟做口令和等候时间。用用户的时长目标提出一处具体删改，保留老师的原意和中外文例句。把明确写出的静默时间计入预算。标明估算值与需要实读确认的部分。粗估秒数为汉字数÷4＋外文词数÷2.5＋[停N秒]的总秒数，先移除停顿标记再数词，最终向上取整。
+
+### 学员场景 · 学员场景单
+材料可含这组提问来自哪类学员、提问记录，每行写「场景｜学员原话」。
+根据提供的课堂记录整理学员的具体使用场景，逐条保留原话。标出场景在这批记录中出现的次数，并说明不能据此推断所有学员的需求。选一个场景写成微课题目及一项可观察的练习。
+
+### 学员访谈 · 访谈提问单
+材料可含想请学员回忆的具体场合、访谈后你要做的教学决定、可以聊几分钟。
+为老师写一份可直接使用的学员访谈提纲。围绕填入的一个实际场合，追问最近一次的动作、卡点、实际尝试与结果。按时间预算编排，最后说明什么观察有助于老师做出填写的教学决定。不要预设访谈答案。
+
+### 标题对照 · 标题对照单
+材料可含标题 A、标题 B、这条内容确实会讲的关键词。
+逐项比较两个备选标题和用户列出的课堂内容。分别指出标题的前半段、原词覆盖和具体承诺，保留不确定之处。给出一个优先试用的版本和一个改进建议，避免承诺播放量。
+
+### 封面文字 · 封面分行稿
+材料可含封面短语，每行一段、必须保留的短语、每行最多几个字符。
+用用户提供的短语编排一到两行封面文字。保留指定的完整短语和原有表达顺序，每行控制在指定字符数内。列出被省略的短语，解释取舍。文案不增加未由课程支持的保证。
+
+### 文案去套话 · 原句修改单
+材料可含待检查的文案、你能拿出来讲的具体细节。
+从老师提供的稿子里找出缺少对象、动作或证据的表达。逐句解释哪里读不懂，用所给细节改出一个版本。只评价文字，不推断作者身份。
+
+### 听众共鸣检查 · 开场核对单
+材料可含学员怎么说、从原话中选一个关键短语、你的开场稿。
+核对学员表达的处境与稿子真正描述的处境，引用对应原句。判断开头有没有给出具体回应，给一版保留事实的开头；不能把文字相似度说成听众的真实反馈。
+
+### 选题取舍 · 双选题比较单
+材料可含候选题 A、同一时段内 A 被几位学员问过、候选题 B、同一时段内 B 被几位学员问过、手上已经有的演示材料。
+比较两个选题，分别检查需求证据、材料适用性与老师可演示的一步。区分已经发生的提问与对播放表现的猜测，给一个先试题目及改选条件。
+
+### 口播上下分屏 · 竖屏审片 MP4、SRT 和 ASS 字幕
+材料可含带原声的横屏口播 MP4、和原片时间轴一致的 SRT 字幕。
+请用 kimu-video-production 技能处理我提供的横屏口播 MP4 和同版 SRT。读取技能目录中的 SKILL.md，检查本机渲染环境，先做一段 1080×1920 的上下分屏样片。上半屏保留人物、原声和字幕，下半屏按口播内容安排图解或我提供的截图。等我确认样片后，再输出整条审片 MP4 和同一时间轴的 SRT、ASS 字幕。只有此项渲染另需本地文件和终端权限、Python 3.10+、FFmpeg（含 libass）及 ffprobe。技能包见 https://kimuxuezhang.github.io/studio/downloads/kimu-video-production.zip 。缺少条件时说明具体缺项，可先出分镜，不声称已导出。
+
+## 课堂教学
+
+### 课堂举例 · 例题与练习卡
+材料可含学员这次要练会什么、基础例子，用 ___ 标出可替换处、每行一组替换材料，空与空之间用 ｜ 分开。
+用给出的题干和成组材料编一个老师演示、至少一个学员可独立迁移的例子。按空格顺序替换并列出核对样式，保留单位、语言形式及原含义。如果填入的材料不足，指出具体缺项。
+
+### 直播提纲 · 直播时间表
+材料可含直播结束时，学员能做什么、每行写「一个讲解要点｜对应的随堂练习」、整场直播时长（分钟）。
+给独立教师制作可放在手机旁的试听直播时间表。保留要点原有顺序，配上老师提供的对应练习，预留开场和末尾检查时间。每个环节写开始、结束与口令，所有时长加起来等于整场预算。无其他要求时开头与结尾各留约一成，中间按要点平分，每段约六成讲解、四成练习。
+
+### 带练设计 · 课堂带练安排
+材料可含这一轮请学员做什么、参加的学员人数、可用于示范和练习的总分钟数、每人一回合的秒数。
+设计有明确练习动作的小班带练。用给出的总时间、人数和单回合时长，先给老师预留一回合示范，再计算逐人带练是否够一轮。分组方案要交代人数、反馈负责人和每人是否都有机会。能练的人次＝（总秒数－示范一回合的秒数）÷每回合秒数，向下取整且不低于0。连示范都放不下时指出缺口。
+
+### 作业反馈 · 作业反馈稿
+材料可含学员交来的作业原文或转写、逐条批注，每行写「原文片段｜已做到或再练｜具体评语或练法」。
+严格根据老师填写的原作业与批注写反馈。将每条评价绑定原文，保留已做到的一点，并把需要改的一条转成下一次重交动作。原文找不到的引句单列让老师核对，不编造学员基础或学习效果。
+
+### 课程定位 · 课程介绍草稿
+材料可含谁会来，在什么场合用、学员现有的作品或起点、课后要完成的可检查成果、怎么现场验收。
+据实写出课程适用人群、已有基础、具体成果和验收办法。指出一处仍含糊的承诺，给可以向首批学员核验的问题。不要承诺面试、收入或考试结果。
+
+## 工作室经营
+
+### 课程报价 · 课程报价单
+材料可含一期课具体包含什么、老师整期总投入（小时）、老师的目标时薪（元）、整期现金支出（元）、按几位付费学员核算。
+根据这一期开课范围、老师实际工时、目标时薪、现金支出和预计付费人数，算出整班目标收入与每位全期学费，并写一份可发送的课程报价。列出工时是否覆盖了备课、课后反馈等。用已给出的投入做人数敏感性测算，说明假设。不要称计算结果为市场价或编造报名记录。工时报酬＝总工时×时薪，向上取到分。加现金支出得整班目标，再除以付费人数向上取到分。人数大于1时再算少一位的情况。
+
+### 排课测算 · 本周排课表
+材料可含本周可工作的总时间（小时）、已有安排占用的时间（小时）、另开一次课的完整用时（小时）。
+按本周总工时、已占用时间与一次课的完整用时，计算这一周的新增课次上限、排满后余量和再多排一次课的缺口。一次课的工时包含这次授课、备课和反馈。区分课次、整期班和学员人数。实际约课需要老师与学员可用时间相交，不虚构具体时段。空余＝总时间－已有安排。新增课次取空余除以单次完整用时的整数下限，最低为0。保留超排缺口。
+
+### 对标拆解 · 对标试做单
+材料可含想借鉴的一个具体做法、想尝试的每周次数、你实做一次预计用几分钟、这周可给试做多少分钟。
+根据所选做法分析哪些环节可以在单人条件下复做，按老师的实作时长核算计划与缺口。给出一次小规模试做记录，不推断对方账号的营收或团队配置。
+
+### 经营诊断 · 招生环节检查单
+材料可含来咨询的去重人数、其中完成试听的人数、试听后付费报名的人数、这次听到的一条原话。
+检查一人工作室从咨询到试听再到报名的记录，区分人数、条件比例与学员原话。挑出可验证的一个阻碍，给出下一次观察的动作，不把漏斗数字当成原因。
+
+### 服务边界 · 课程交付说明
+材料可含课程名称、上课安排与交付、课后可提交什么，老师怎样反馈、临时加练怎样安排。
+把老师填写的上课安排、反馈约定与临时加练办法整理成一条可发给学员的报名说明。保留原有数量与条件，给出学员能在报名前确认的一道具体问题，不替老师承诺新服务。
+
+### 开班门槛 · 开班人数测算
+材料可含每人实收学费（元）、每增加一人产生的成本（元）、整期固定投入（元）、本班最多能服务几人。
+计算每位学员的贡献额和覆盖整期固定投入所需的整数人数，核对班额是否可行。给出满班后按已填成本的结余或缺口，说明固定投入为零、贡献为零或负数时的含义。贡献＝实收－逐人成本。贡献为正时取固定投入÷贡献向上取整，至少1人。贡献为零且无固定投入时任意正人数持平，其余非正贡献无法覆盖成本。
+
+### 招生预算 · 招生支出上限
+材料可含每位新学员全期实收（元）、分摊到每人的交付成本（元）、每人还要预留的金额（元）、计划招到的付费新学员数。
+按每人学费减交付成本、再减预留金额，给出每位新增付费学员及目标人数下的招生预算上限。结果为负时指出零招生支出仍存在的缺口。将目标人数明确为预算假设。负值按0元上限列示，另报差额。
+
+### 目标拆解 · 招生倒推表
+材料可含本期目标付费人数、目前已付费人数、还可招生几天、上次同类班有效咨询人数、这些咨询者中最终付费的人数。
+先计算还差多少名学员，再使用上次同类班的咨询到付费比例倒推所需咨询数，向上取整并拆到剩余天数。清楚区分目标和预测，先前无咨询或无报名时不推算漏斗。新增咨询量＝报名缺口×往期咨询数÷往期付费数，向上取整。截止后不再均摊。
+
+### 备课排期 · 备课时间表
+材料可含开课前还有几个备课日、每个备课日可用几分钟、准备教学示范还需多少分钟、设计学员跟练还需多少分钟、完整试讲还需多少分钟。
+按示范、跟练、完整试讲的顺序，在每日固定分钟预算中顺排任务，任务可跨天。指出开讲前的可用分钟、需要分钟与余缺，区分日序估算和真实日历。
+
+## 数据复盘
+
+### 直播复盘 · 直播招生复盘
+材料可含这场直播的去重观看人数、观看者中咨询课程的人数、咨询者中已付费报名的人数。
+帮助独立教师复盘一场试听直播。根据同一批人的去重观看、课程咨询与付费报名，计算每一环的比例，写明分母与观察期口径。用可查的实际提问或单变量试验指导下一场，不凭比率推断学员动机、营收或教学效果。
+
+### 渠道比较 · 渠道对照表
+材料可含渠道 A 名称、A 渠道去重咨询人数、A 的咨询者中实际付费人数、A 渠道招生现金支出（元）、渠道 B 名称、B 渠道去重咨询人数、B 的咨询者中实际付费人数、B 渠道招生现金支出（元）。
+按各自咨询者为分母计算报名比例，再用直接招生支出除以付费人数算每名付费学员的现金获客成本。比较两项指标，标明无法计算的分母，给出下一次核对渠道归属或投入的行动。
+
+### 续课复盘 · 续课跟进单
+材料可含本期学员可以续哪门课、本期已到续课节点的人数、其中已付费续课的人数、其中仍待确认的人数。
+将到期学员按已付费续课、待确认及其余状态汇总。给出目前续课率与仅在待确认者全部续费时的情景比例，区分当前事实与假设，给出一次可实际开展的学员跟进。
+
+### 内容实验 · 教学内容实验单
+材料可含B 版只改了哪一处、怎样算一人完成练习、接触 A 版的去重人数、A 版中完成该动作的人数、接触 B 版的去重人数、B 版中完成该动作的人数。
+用同一达标定义比较两版教学内容的完成比例。显示原始人数及 B 相对 A 的百分点差，分母为零时指出缺项。单轮结果用于提出重复验证的下一步，不推断个体效果或因果。
+
+全文结束 · KIMU-1215 · 29 项
+</pre>
+        </details>
+        <div class="library-toolbar">
+          <div class="library-filters" id="filters" role="group" aria-label="按使用场景筛选"></div>
+          <label class="skill-search"><span class="search-command" lang="en" aria-hidden="true">find</span><input type="search" id="skill-search" aria-label="搜索技能" placeholder="搜索中英文名称或用途"></label>
+        </div>
+        <span id="count" class="accessible-count" role="status"></span>
+        <div id="cards" class="library-board"></div>
+      </section>
+    </section>
+    <section id="tool-view" hidden></section>
+    <section id="records-view" hidden></section>
+    <noscript>请在浏览器中启用 JavaScript，以运行课堂练习。</noscript>
+  </main>
+  <footer class="wrap footer"><span><b>Kimu学长</b> · 创作者技能工作台</span><button type="button" id="footer-guide">使用与费用说明</button></footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head"><p class="eyebrow"><span></span>课堂指南</p><button class="close" aria-label="关闭说明">×</button></div>
+    <h2 id="guide-title">第一次用工作台</h2>
+    <div class="guide-section"><h3>直接在 AI 里使用</h3><p>点首页的「复制技能全文」，粘贴进对话，再写上你的要求。也可以把 TXT 当附件发过去。例如“写一条给家长看的初中物理预习口播，只给我封面标题和一分钟逐字稿”。无需安装技能。实际渲染视频另需本地工具。</p></div>
+    <div class="guide-section"><h3>先看一份微课选题单</h3><p><span id="guide-start" hidden>上课前，双击桌面的「Kimu学长技能工作台」就能回到这里。</span>在首页点「体验课堂示例」，工作台会自动填好一位英语老师的案例，并生成微课选题单。看看老师怎样示范面试自我介绍，又在哪一步让学员开口。</p></div>
+    <div class="guide-section"><h3>换成自己的课，再看一次</h3><p>把学员的问题和你要示范的那句话换成自己的，点「运行课堂练习」。这一步在浏览器里完成，不消耗模型额度。点结果下方的「保存记录」，以后从顶部「练习记录」找回当时的材料和结果。</p></div>
+    <div class="guide-section"><h3>把材料交给 WorkBuddy</h3><p id="guide-ai" hidden></p><p>填好材料后点「复制给 WorkBuddy」，再粘贴到自己的 WorkBuddy 对话。结果在对话里查看，积分按你的 WorkBuddy 账号计量。</p></div>
+    <div class="guide-section"><h3>让学员跟着做</h3><p id="guide-share">下载练习页，把这个 HTML 文件发给学员。学员用电脑浏览器打开，就能离线练习。每个人的练习记录保存在自己的浏览器里。</p>
+      <a class="outline download" href="./课堂练习页.html" download="Kimu学长-课堂练习页.html" data-download>下载可离线使用的练习页</a>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script>
+(function (root, factory) {
+  const tools = factory();
+  if (root) root.KimuContentTools = tools;
+  if (typeof module !== "undefined" && module.exports) module.exports = tools;
+})(typeof window === "undefined" ? null : window, function () {
+  "use strict";
+
+  const textField = (key, label, placeholder, maxLength = 160) => ({key, label, placeholder, kind:"text", maxLength});
+  const notes = (key, label, placeholder, maxLength = 900) => ({key, label, placeholder, kind:"textarea", maxLength});
+  const number = (key, label, placeholder, min, max) => ({key, label, placeholder, kind:"number", min, max, step:1});
+
+  const skills = [
+    {
+      id:"audience", title:"学员场景", category:"内容创作",
+      description:"把零散提问按发生的场合归拢，挑一个场景备微课。", outputLabel:"学员场景单",
+      fields:[
+        textField("learner","这组提问来自哪类学员","例如，准备英语求职面试的在职学员"),
+        notes("records","提问记录，每行写「场景｜学员原话」","相同场景用相同名称，填 1 到 16 行，每行一条记录",2000)
+      ],
+      sample:{learner:"准备英语求职面试的在职学员",records:"面试开场｜背了好多句，轮到我介绍自己就忘了。\n说明工作｜说完职业后，要怎么讲平时做什么？\n面试开场｜进会议室后，第一句英语到底说什么？"},
+      instruction:"根据提供的课堂记录整理学员的具体使用场景，逐条保留原话。标出场景在这批记录中出现的次数，并说明不能据此推断所有学员的需求。选一个场景写成微课题目及一项可观察的练习。"
+    },
+    {
+      id:"interview", title:"学员访谈", category:"内容创作",
+      description:"围绕一次真实经历安排追问，让学员讲出当时做了什么。", outputLabel:"访谈提问单",
+      fields:[
+        textField("moment","想请学员回忆的具体场合","用短语描述，例如，在面试里做英文自我介绍"),
+        textField("decision","访谈后你要做的教学决定","例如，试听课先练开场还是先练岗位描述",220),
+        number("minutes","可以聊几分钟","例如 10",3,60)
+      ],
+      sample:{moment:"在面试里做英文自我介绍",decision:"试听课先练开场，还是先练岗位描述",minutes:"10"},
+      instruction:"为老师写一份可直接使用的学员访谈提纲。围绕填入的一个实际场合，追问最近一次的动作、卡点、实际尝试与结果。按时间预算编排，最后说明什么观察有助于老师做出填写的教学决定。不要预设访谈答案。"
+    },
+    {
+      id:"title", title:"标题对照", category:"内容创作",
+      description:"比较两条标题有没有在前半句交代这堂课的关键内容。", outputLabel:"标题对照单",
+      fields:[
+        textField("a","标题 A","写下第一条备选标题",180),
+        textField("b","标题 B","写下第二条备选标题",180),
+        notes("keywords","这条内容确实会讲的关键词","一行一个，填 1 至 5 个，如「面试」「自我介绍」",180)
+      ],
+      sample:{a:"把英语说得更自然，其实你也可以",b:"英语面试卡住？先练这两句自我介绍",keywords:"面试\n自我介绍"},
+      instruction:"逐项比较两个备选标题和用户列出的课堂内容。分别指出标题的前半段、原词覆盖和具体承诺，保留不确定之处。给出一个优先试用的版本和一个改进建议，避免承诺播放量。"
+    },
+    {
+      id:"cover", title:"封面文字", category:"内容创作",
+      description:"把想放的几个短语排成一到两行，保住必须出现的那一句。", outputLabel:"封面分行稿",
+      fields:[
+        notes("phrases","封面短语，每行一段","写 2 到 7 段，从上到下按想表达的顺序排列",260),
+        textField("required","必须保留的短语","完整复制上面的一行",100),
+        number("limit","每行最多几个字符","汉字、标点、字母各计 1 个，不计空格",4,24)
+      ],
+      sample:{phrases:"英语面试\n开口就卡？\n先说这两句",required:"英语面试",limit:"9"},
+      instruction:"用用户提供的短语编排一到两行封面文字。保留指定的完整短语和原有表达顺序，每行控制在指定字符数内。列出被省略的短语，解释取舍。文案不增加未由课程支持的保证。"
+    },
+    {
+      id:"example", title:"课堂举例", category:"课堂教学",
+      description:"用一条可替换的句式或题型，生成老师示范和学员迁移练习。", outputLabel:"例题与练习卡",
+      fields:[
+        textField("goal","学员这次要练会什么","例如，用两句话介绍姓名和行业"),
+        textField("pattern","基础例子，用 ___ 标出可替换处","填 1 到 4 个空，例如 Hi, I’m ___. I work in ___.",340),
+        notes("materials","每行一组替换材料，空与空之间用 ｜ 分开","第一组做老师示范，其余做练习，填 2 到 8 组",850)
+      ],
+      sample:{goal:"用两句话介绍姓名和行业",pattern:"Hi, I’m ___. I work in ___.",materials:"Lin｜education\nMei｜design\nSam｜retail"},
+      instruction:"用给出的题干和成组材料编一个老师演示、至少一个学员可独立迁移的例子。按空格顺序替换并列出核对样式，保留单位、语言形式及原含义。如果填入的材料不足，指出具体缺项。"
+    },
+    {
+      id:"outline", title:"直播提纲", category:"课堂教学",
+      description:"给试听直播排好每一段，在讲解之后留出学员能开口的时间。", outputLabel:"直播时间表",
+      fields:[
+        textField("goal","直播结束时，学员能做什么","例如，不看笔记完成两句英文自我介绍",210),
+        notes("points","每行写「一个讲解要点｜对应的随堂练习」","依照直播顺序填 1 至 6 行",1000),
+        number("minutes","整场直播时长（分钟）","例如 20",5,180)
+      ],
+      sample:{goal:"不看笔记完成两句英文自我介绍",points:"先报名字｜关掉笔记，用自己的名字开口\n再报行业｜把 education 换成自己的行业\n连起来说｜模拟点名，把两句连起来说完",minutes:"20"},
+      instruction:"给独立教师制作可放在手机旁的试听直播时间表。保留要点原有顺序，配上老师提供的对应练习，预留开场和末尾检查时间。每个环节写开始、结束与口令，所有时长加起来等于整场预算。"
+    },
+    {
+      id:"rehearsal", title:"带练设计", category:"课堂教学",
+      description:"算算全班能否每人练一轮，时间不够时给出可行的分组人数。", outputLabel:"课堂带练安排",
+      fields:[
+        textField("action","这一轮请学员做什么","用一句话写出一个能观察到的动作",220),
+        number("people","参加的学员人数","例如 8",1,200),
+        number("minutes","可用于示范和练习的总分钟数","例如 6",1,120),
+        number("turn","每人一回合的秒数","包含练习与简短反馈，老师示范也预留同样时长",3,600)
+      ],
+      sample:{action:"说出自己的姓名和行业，请同伴复述听到的两个信息",people:"8",minutes:"6",turn:"45"},
+      instruction:"设计有明确练习动作的小班带练。用给出的总时间、人数和单回合时长，先给老师预留一回合示范，再计算逐人带练是否够一轮。分组方案要交代人数、反馈负责人和每人是否都有机会。"
+    },
+    {
+      id:"feedback", title:"作业反馈", category:"课堂教学",
+      description:"把老师的批注对回作业原句，整理成学员收到后能照做的反馈。", outputLabel:"作业反馈稿",
+      fields:[
+        notes("work","学员交来的作业原文或转写","保留原句，可按句换行",2300),
+        notes("marks","逐条批注，每行写「原文片段｜已做到或再练｜具体评语或练法」","片段要能从原文逐字找到，每行一条，填 1 至 8 条",1200)
+      ],
+      sample:{work:"Hi, I’m Lin.\nI work education.",marks:"Hi, I’m Lin.｜已做到｜先报名字，听者立刻知道怎么称呼你。\nI work education.｜再练｜在 work 后面加上 in，把 I work in education 连起来说一遍。"},
+      instruction:"严格根据老师填写的原作业与批注写反馈。将每条评价绑定原文，保留已做到的一点，并把需要改的一条转成下一次重交动作。原文找不到的引句单列让老师核对，不编造学员基础或学习效果。"
+    }
+  ];
+
+  const section = (title, body) => ({title, body});
+  function invalid(key, message) {
+    const error = new Error(message);
+    error.field = key;
+    throw error;
+  }
+  function lines(key, value, min, max) {
+    const list = value.split(/\r\n?|\n/u).map(line => line.trim()).filter(Boolean);
+    if (list.length < min || list.length > max) invalid(key, "这个字段请填 " + min + " 至 " + max + " 行，每行一项。");
+    return list;
+  }
+  function columns(key, line, count, index) {
+    const cells = line.split(/[|｜]/u).map(cell => cell.trim());
+    if (cells.length !== count || cells.some(cell => !cell)) {
+      invalid(key, "第 " + (index + 1) + " 行需要 " + count + " 项完整内容，请用竖线 ｜ 分开。");
+    }
+    return cells;
+  }
+  const normalized = s => s.normalize("NFKC").toLowerCase().replace(/\s/gu,"");
+  const letters = s => Array.from(s.replace(/\s/gu,""));
+  const clock = seconds => String(Math.floor(seconds / 60)).padStart(2,"0") + ":" + String(seconds % 60).padStart(2,"0");
+  const interval = (start,end) => clock(start) + "–" + clock(end);
+  const unique = values => [...new Set(values)];
+
+  function audience(v) {
+    const records = lines("records", v.records, 1, 16);
+    const groups = new Map();
+    records.forEach((line,index) => {
+      const [scene, speech] = columns("records",line,2,index);
+      const key = normalized(scene);
+      if (!groups.has(key)) groups.set(key,{scene,quotes:[]});
+      groups.get(key).quotes.push(speech);
+    });
+    const ranked = Array.from(groups.values()).sort((a,b) => b.quotes.length - a.quotes.length);
+    const lead = ranked[0];
+    const ties = ranked.filter(item => item.quotes.length === lead.quotes.length);
+    return [
+      section("优先备课的场景 · " + lead.scene, "面向" + v.learner + "。这批 " + records.length + " 条提问里，有 " + lead.quotes.length + " 条发生在「" + lead.scene + "」。" + (ties.length > 1 ? "有 " + ties.length + " 个场景同样多，本次先取记录中最早出现的一项。" : "")),
+      section("各场景里的原话",ranked.map(item => item.scene + "（" + item.quotes.length + " 条）\n" + item.quotes.map(q => "“" + q + "”").join("\n")).join("\n\n")),
+      section("一次可以试教的小任务","用「" + lead.quotes[0] + "」开场，请学员还原当时第一步是怎么做的。先给一遍示范，再让学员换掉一个细节，重做这一步。课后记录在哪一步需要提示。")
+    ];
+  }
+
+  function interview(v) {
+    const total = v.minutes * 60;
+    const first = Math.round(total * .2), detail = Math.round(total * .65), verify = Math.round(total * .85);
+    return [
+      section("这次访谈要帮助你决定什么",v.decision + "。先把这项选择留在老师的记录纸上，等学员讲完经历再核对。"),
+      section("按顺序问，用时 " + v.minutes + " 分钟",interval(0,first) + "　回到一次具体经历\n最近一次" + v.moment + "，是什么时候？当时要完成哪一步？\n\n" + interval(first,detail) + "　把过程讲慢一点\n从开始到结束，你依次做了什么？能把当时说的话或做的动作再来一遍吗？\n\n" + interval(detail,verify) + "　追问一次实际尝试\n哪一步花的时间最多？你接下来怎么处理？后来发生了什么？\n\n" + interval(verify,total) + "　请对方核对\n用对方的原话复述经过，问一句“我有没有漏掉关键的一步？”"),
+      section("听完留下三条记录","当时的任务 ______\n学员实际做过的动作 ______\n仍要补证的细节 ______\n\n回到「" + v.decision + "」。能支持某一选项的原话记在它旁边，没有听到的留空。")
+    ];
+  }
+
+  function title(v) {
+    const keys = unique(lines("keywords",v.keywords,1,5).map(s=>s.trim()));
+    const assess = input => {
+      const chars = letters(input);
+      if (!chars.length) return {count:0, hits:[], early:[], missing:keys};
+      const head = chars.slice(0,Math.ceil(chars.length/2)).join("");
+      const hits = keys.filter(k => normalized(input).includes(normalized(k)));
+      return {count:chars.length,head,hits,early:hits.filter(k=>normalized(head).includes(normalized(k))),missing:keys.filter(k=>!hits.includes(k))};
+    };
+    const a = assess(v.a), b = assess(v.b);
+    const sum = s => [s.hits.length,s.early.length];
+    const aScores = sum(a), bScores = sum(b);
+    const difference = aScores[0] - bScores[0] || aScores[1] - bScores[1];
+    const report = (label,raw,s) => section(label + " · " + s.count + " 个字符",raw + "\n前半句　" + s.head + "\n包含原词　" + (s.hits.join("、") || "0 个") + "\n前半句已交代　" + (s.early.join("、") || "0 个") + (s.missing.length ? "\n待核对的关键词　" + s.missing.join("、") : ""));
+    const choice = difference > 0 ? "先试 A" : difference < 0 ? "先试 B" : "两个标题的原词覆盖持平";
+    return [
+      report("标题 A",v.a,a),report("标题 B",v.b,b),
+      section(choice, (difference ? "优先看完整标题含多少个指定词，相同时再看前半句。按这两条规则，" + (difference > 0 ? "A" : "B") + " 更早或更完整地交代本课所讲的内容。" : "请一位目标学员各读一次标题，复述预计会学到什么。先选复述更贴近课程的那条。") + "这里按原词匹配。如果你用了同义词，可以结合原句核对。")
+    ];
+  }
+
+  // Try each ordered phrase subset and every legal two-line break. At most seven phrases.
+  function cover(v) {
+    const phrases = lines("phrases",v.phrases,2,7);
+    const required = phrases.indexOf(v.required);
+    if (required < 0) invalid("required","请完整复制短语列表中的一行作为必留短语。");
+    if (letters(v.required).length > v.limit) invalid("limit","必留短语有 " + letters(v.required).length + " 个字符，已经超过单行上限。请增加上限或缩短短语。");
+    const join = parts => parts.reduce((s,p) => s + (/[a-z0-9]$/i.test(s) && /^[a-z0-9]/i.test(p) ? " " : "") + p, "");
+    let best;
+    const scoreBetter = (a,b) => {
+      if (!b) return true;
+      if (a.ids.length !== b.ids.length) return a.ids.length>b.ids.length;
+      // Prefer earlier source phrases when equally many phrases fit.
+      for (let i=0;i<a.ids.length;i++) if (a.ids[i]!==b.ids[i]) return a.ids[i]<b.ids[i];
+      if (a.rows.length !== b.rows.length) return a.rows.length<b.rows.length;
+      return a.imbalance<b.imbalance;
+    };
+    for (let mask=1;mask<(1<<phrases.length);mask++) {
+      if (!(mask & (1<<required))) continue;
+      const ids = phrases.map((s,i)=>i).filter(i=>mask & (1<<i));
+      for (let split=1;split<=ids.length;split++) {
+        const parts = ids.map(i=>phrases[i]);
+        const rows=[join(parts.slice(0,split))];
+        if(split<ids.length) rows.push(join(parts.slice(split)));
+        const sizes=rows.map(row=>letters(row).length);
+        if(sizes.some(w=>w>v.limit)) continue;
+        const item={ids,rows,sizes,imbalance:Math.abs(sizes[0]-(sizes[1] || sizes[0]))};
+        if(scoreBetter(item,best)) best=item;
+      }
+    }
+    const omitted=phrases.filter((_,i)=>!best.ids.includes(i));
+    return [
+      section("可直接上封面的分行稿",best.rows.join("\n")),
+      section("每行占用",best.sizes.map((w,i)=>"第 " + (i+1) + " 行　" + w + "／" + v.limit + " 个字符").join("\n") + "\n每个汉字、标点、字母各计 1，不计空格。实际视觉宽度可在所用字体下预览。"),
+      section("短语取舍","完整保留「" + v.required + "」。" + (omitted.length ? "在两行上限和当前顺序下，这版省去「" + omitted.join("」「") + "」。要突出其中一句，可将它改为必留短语。" : "这版装下了输入的全部短语，保留原顺序。"))
+    ];
+  }
+
+  function example(v) {
+    const slots = v.pattern.match(/_{3,}|＿{3,}/gu) || [];
+    if (slots.length < 1 || slots.length > 4) invalid("pattern","请用 ___ 标出 1 至 4 个位置，每组至少三个下划线。");
+    const rows = lines("materials",v.materials,2,8).map((line,i)=>columns("materials",line,slots.length,i));
+    const filled = row => {let i=0;return v.pattern.replace(/_{3,}|＿{3,}/gu,()=>row[i++]);};
+    return [
+      section("老师先做一次",filled(rows[0]) + "\n\n对照基础例子「" + v.pattern + "」，依次点出本次填入的材料。\n" + rows[0].join("、") + "。"),
+      section("轮到学员换一组","本次目标　" + v.goal + "\n基础例子　" + v.pattern + "\n\n" + rows.slice(1).map((row,i)=>"练习 " + (i+1) + "　" + row.join(" ／ ")).join("\n") + "\n先让学员自己把材料放回正确位置，完成一组后再核对。"),
+      section("替换后的核对稿",rows.slice(1).map((row,i)=>"练习 " + (i+1) + "　" + filled(row)).join("\n") + "\n核对每个空的位置，以及保留部分有没有读漏或写漏。")
+    ];
+  }
+
+  function outline(v) {
+    const points = lines("points",v.points,1,6).map((line,i)=>columns("points",line,2,i));
+    const budget=v.minutes*60;
+    const intro=Math.round(budget*.1), close=budget-Math.round(budget*.1);
+    const blocks=points.map(([teaching,practice],i)=>{
+      const start=intro+Math.floor((close-intro)*i/points.length);
+      const end=intro+Math.floor((close-intro)*(i+1)/points.length);
+      const switchAt=start+Math.round((end-start)*.6);
+      return interval(start,switchAt) + "　讲解　" + teaching + "\n" + interval(switchAt,end) + "　带练　" + practice;
+    });
+    return [
+      section("开场与目标",interval(0,intro) + "　告诉学员最后要独立完成的任务\n" + v.goal + "\n请大家先试一次，留意自己在哪一步停住。"),
+      section(points.length + " 段讲练时间表",blocks.join("\n\n")),
+      section("收尾检查",interval(close,budget) + "　请学员再独立做一次\n" + v.goal + "\n给出一条能当场改的反馈。整场共 " + v.minutes + " 分钟，时间表使用“分:秒”。")
+    ];
+  }
+
+  function rehearsal(v) {
+    const people = Number(v.people), turn = Number(v.turn);
+    const budget=v.minutes*60, remaining=Math.max(0,budget-turn);
+    const slots=Math.floor(remaining/turn), rounds=Math.floor(slots/people);
+    const needed=(people+1)*turn;
+    let grouping;
+    if (slots===0) {
+      grouping="当前时段容不下示范和一个完整练习回合。要让所有人同时试一次，至少预留 " + clock(2*v.turn) + "，或先缩短单回合。";
+    } else if (rounds>0) {
+      grouping="可以让老师逐人听完 " + rounds + " 整轮。之后剩余 " + clock(remaining-rounds*v.people*v.turn) + "，可给需要再试的学员或用于收尾。";
+    } else {
+      const groups=Math.ceil(v.people/slots);
+      const base=Math.floor(v.people/groups), larger=v.people%groups;
+      const composition=[larger ? larger + " 组各 " + (base+1) + " 人" : "",groups-larger ? (groups-larger)+" 组各 "+base+" 人" : ""].filter(Boolean).join("，");
+      grouping="若大家同时练，至少并行 " + groups + " 组（" + composition + "）。" + (groups===people ? "每人独立练并自查，老师能抽听部分学员。" : "组内轮换并互相反馈，单人组自查，老师轮流旁听。") + "想由老师逐人听完，还需增加 " + clock(needed-budget) + "。";
+    }
+    return [
+      section("这轮带练的口令",v.action + "\n老师示范按 " + v.turn + " 秒预算。学员每个回合也有 " + v.turn + " 秒，包含练习与一次简短反馈。"),
+      section("全班逐个练要多久",v.people + " 人完成一轮，加老师示范，共需 " + clock(needed) + "。本段可用 " + clock(budget) + "。" + (budget<v.turn ? "当前时长连完整示范也放不下。" : "示范后可放入 " + slots + " 个完整回合。")),
+      section("这一轮怎么安排",grouping)
+    ];
+  }
+
+  function feedback(v) {
+    const rows=lines("marks",v.marks,1,8).map((line,i)=>{
+      const [quote,type,comment]=columns("marks",line,3,i);
+      if (!["已做到","再练"].includes(type)) invalid("marks","第 " + (i+1) + " 行的中间一项请填「已做到」或「再练」。");
+      const at=v.work.indexOf(quote);
+      return {quote,type,comment,line:at<0 ? 0 : v.work.slice(0,at).split(/\r\n?|\n/).length};
+    });
+    const matched=rows.filter(r=>r.line), missing=rows.filter(r=>!r.line);
+    const keep=matched.filter(r=>r.type==="已做到"), retry=matched.filter(r=>r.type==="再练");
+    const draft=[];
+    if(keep.length) draft.push("这次已经做到了这一点。你写的「" + keep[0].quote + "」——" + keep[0].comment);
+    if(retry.length) draft.push("下一遍先改这里。「" + retry[0].quote + "」——" + retry[0].comment);
+    if(keep.length && !retry.length) draft.push("下一次可以换一个相关例子，再用同样的方法完成。");
+    const result=[
+      section("逐条对回作业原文",matched.length ? matched.map(r=>"第 " + r.line + " 行 · " + r.type + "\n「" + r.quote + "」\n" + r.comment).join("\n\n") : "没有在作业原文找到逐字对应的批注片段。复制一小段原句填入批注后再运行。")
+    ];
+    if(draft.length) result.push(section("可以发给学员的反馈",draft.join("\n\n")));
+    if(missing.length) result.push(section("老师先核对这 " + missing.length + " 条引句",missing.map(r=>"「" + r.quote + "」").join("\n") + "\n这些片段未逐字匹配原文，反馈草稿只采用能定位的句子。"));
+    if(retry.length) result.push(section("重交时只查一处","对照原句「" + retry[0].quote + "」，核对老师留下的练法。\n" + retry[0].comment + (retry.length>1 ? "\n其余 " + (retry.length-1) + " 条再练项可留到下一轮。" : "")));
+    return result;
+  }
+
+  const runners={audience,interview,title,cover,example,outline,rehearsal,feedback};
+  function run(id, values) {
+    if (!Object.hasOwn(runners,id)) throw new Error("找不到这项课堂练习。");
+    return runners[id](values);
+  }
+  return {skills,run};
+});
+
+</script>
+  <script>
+(function (root, build) {
+  const tools = build();
+  if (root) root.KimuCreatorTools = tools;
+  if (typeof module !== "undefined" && module.exports) module.exports = tools;
+})(typeof window === "undefined" ? null : window, function () {
+  "use strict";
+  const line = (key,label,placeholder) => ({key,label,placeholder,kind:"text",maxLength:220});
+  const prose = (key,label,placeholder) => ({key,label,placeholder,kind:"textarea",maxLength:3000});
+  const count = (key,label,placeholder,min=0,max=1000000) => ({key,label,placeholder,kind:"number",min,max,step:1});
+  const part = (title,body) => ({title,body});
+  const skills = [
+    {id:"voice",title:"文案去套话",category:"内容创作",description:"在原稿中定位空泛表达，用你真正做过的事改写一句。",outputLabel:"原句修改单",
+     fields:[prose("draft","待检查的文案","贴一小段口播稿或招募文案"),line("detail","你能拿出来讲的具体细节","一个实际动作、观察或作品")],
+     sample:{draft:"这堂课将全方位赋能你的英语表达。我们一起解锁更多可能。最后请交一段录音。",detail:"把你第一遍和第三遍的自我介绍录音放在一起，听听哪里少停顿了一次。"},
+     instruction:"从老师提供的稿子里找出缺少对象、动作或证据的表达。逐句解释哪里读不懂，用所给细节改出一个版本。只评价文字，不推断作者身份。"},
+    {id:"resonance",title:"听众共鸣检查",category:"内容创作",description:"拿一条学员原话核对开头，看看他们在哪里能认出自己的问题。",outputLabel:"开场核对单",
+     fields:[line("quote","学员怎么说","保留学员用的词"),line("marker","从原话中选一个关键短语","例如 一开口就忘"),prose("draft","你的开场稿","贴准备对手机说的前几句")],
+     sample:{quote:"我背了半页，一开口就忘。",marker:"一开口就忘",draft:"今天我们聊聊面试准备。很多人写了很长的自我介绍，一开口就忘。先试试只说你的名字。"},
+     instruction:"核对学员表达的处境与稿子真正描述的处境，引用对应原句。判断开头有没有给出具体回应，给一版保留事实的开头；不能把文字相似度说成听众的真实反馈。"},
+    {id:"value",title:"选题取舍",category:"内容创作",description:"两条选题只能先讲一条时，对照近期真实提问次数和手头材料。",outputLabel:"双选题比较单",
+     fields:[line("a","候选题 A","写成学员会问的一句话"),count("mentionsA","同一时段内 A 被几位学员问过","按去重人数填"),line("b","候选题 B","换一个候选题"),count("mentionsB","同一时段内 B 被几位学员问过","按相同渠道与人数口径填"),line("proof","手上已经有的演示材料","例如一份征得同意的匿名录音")],
+     sample:{a:"英文自我介绍第一句怎么说？",mentionsA:"6",b:"听不懂面试官的问题怎样请对方重复？",mentionsB:"4",proof:"两版自我介绍的试讲录音，可以现场放给学员对照。"},
+     instruction:"比较两个选题，分别检查需求证据、材料适用性与老师可演示的一步。区分已经发生的提问与对播放表现的猜测，给一个先试题目及改选条件。"},
+    {id:"benchmark",title:"对标拆解",category:"工作室经营",description:"把参考账号的一项做法拆出来，按你每周的时间算一次试做成本。",outputLabel:"对标试做单",
+     fields:[line("practice","想借鉴的一个具体做法","例如每周拆三段学员试讲"),count("times","想尝试的每周次数","例如 3",1,168),count("minutes","你实做一次预计用几分钟","含准备、制作与发布",1,10080),count("budget","这周可给试做多少分钟","从真实课表里扣出来",0,10080)],
+     sample:{practice:"截取一段得到授权的练习录音，指出一句能说得更清楚的地方",times:"3",minutes:"50",budget:"100"},
+     instruction:"根据所选做法分析哪些环节可以在单人条件下复做，按老师的实作时长核算计划与缺口。给出一次小规模试做记录，不推断对方账号的营收或团队配置。"},
+    {id:"positioning",title:"课程定位",category:"课堂教学",description:"写清谁在什么场合需要这门课，以及结课时能拿出什么作品。",outputLabel:"课程介绍草稿",
+     fields:[line("learner","谁会来，在什么场合用","例如下周有英文面试的转岗学员"),line("start","学员现有的作品或起点","例如一段背诵式的自我介绍"),line("end","课后要完成的可检查成果","例如一段 30 秒的脱稿介绍"),line("check","怎么现场验收","例如抽一张岗位卡，录一遍，再听回放")],
+     sample:{learner:"下周有英文面试、能写但一开口就卡的转岗学员",start:"一段照着稿子念的自我介绍",end:"一段 30 秒的脱稿岗位介绍",check:"换一张岗位卡，录一遍新版本，再听回放核对是否提到了岗位"},
+     instruction:"据实写出课程适用人群、已有基础、具体成果和验收办法。指出一处仍含糊的承诺，给可以向首批学员核验的问题。不要承诺面试、收入或考试结果。"},
+    {id:"diagnosis",title:"经营诊断",category:"工作室经营",description:"从咨询、约试听到正式报名，找出本期值得先查看的一段。",outputLabel:"招生环节检查单",
+     fields:[count("asked","来咨询的去重人数","同一期、同一批学员"),count("tried","其中完成试听的人数","只统计已咨询的人"),count("paid","试听后付费报名的人数","沿用同一观察期"),line("note","这次听到的一条原话","例如试听时间正好撞上晚自习")],
+     sample:{asked:"28",tried:"12",paid:"5",note:"周三晚上有课，能不能换个时间试听？"},
+     instruction:"检查一人工作室从咨询到试听再到报名的记录，区分人数、条件比例与学员原话。挑出可验证的一个阻碍，给出下一次观察的动作，不把漏斗数字当成原因。"}
+  ];
+  function reject(key, message) { const e = new Error(message); e.field = key; throw e; }
+  const segments = text => text.split(/(?<=[。！？!?])|\n+/u).map(s => s.trim()).filter(Boolean);
+  const fillers = ["赋能","全方位","解锁更多可能","颠覆性","实现跃迁","闭环","全面提升","重塑","保驾护航"];
+  const runners = {
+    voice(v) {
+      const sentences = segments(v.draft);
+      const matches = sentences.map(sentence => ({sentence,words:fillers.filter(w => sentence.includes(w))})).filter(hit => hit.words.length);
+      return [part("原稿里的具体位置", matches.length ? matches.map(hit => "「" + hit.sentence + "」\n检查“" + hit.words.join("、") + "”具体对应哪个动作。").join("\n\n") : "这次词表没有命中。读出首句「" + sentences[0] + "」，请一个学员复述老师要做什么。"),
+        part("试录一版", matches.length ? sentences.map(s => s === matches[0].sentence ? v.detail : s).join("\n") : v.draft + "\n" + v.detail),
+        part("听回放时核对", "只替换或补充了一处细节。听听「" + v.detail + "」与前后两句是否在讲同一件事。词表命中只用于找修改位置。")];
+    },
+    resonance(v) {
+      if (!v.quote.includes(v.marker)) reject("marker","请从你填写的学员原话中直接复制一个短语。");
+      const lines = segments(v.draft), index = lines.findIndex(s => s.includes(v.marker));
+      return [part("学员的原话","「" + v.quote + "」"),part("原稿中的落点",index < 0 ? "全段没有逐字出现“" + v.marker + "”。先检查是否已经用同义说法回应了它。" : "第 " + (index+1) + " 句出现了“" + v.marker + "”\n「" + lines[index] + "」"),
+        part("开头怎么试",index === 0 ? "保留首句，接一句可演示的动作，再请学员说说刚才哪句话像自己的处境。" : "先读学员这句「" + v.quote + "」，再从原稿接一句回应。把这个开场与原来的「" + lines[0] + "」分别读给一位目标学员。")];
+    },
+    value(v) {
+      if (v.a.trim() === v.b.trim()) reject("b","请给 B 填一个不同的选题。");
+      const d = v.mentionsA - v.mentionsB;
+      return [part("同一时段的提问记录","A「" + v.a + "」 " + v.mentionsA + " 人\nB「" + v.b + "」 " + v.mentionsB + " 人"),
+        part("这一轮先讲什么",d ? "先试「" + (d>0?v.a:v.b) + "」。这批学员中，它多被 " + Math.abs(d) + " 人问过。试讲前确认材料能直接示范它。" : (v.mentionsA ? "两题被问到的人数相同，优先试能直接用现有材料演示的一题。" : "两题都还没有真实提问记录。各发给一位目标学员，请他们挑一个现在真想解决的。")),
+        part("材料能不能用","现有材料「" + v.proof + "」。用它分别试答 A、B，各讲 30 秒。记下哪一题可以直接展示，哪一题仍缺材料。")];
+    },
+    benchmark(v) {
+      const need=v.times*v.minutes, fits=Math.floor(v.budget/v.minutes), run=Math.min(fits,v.times);
+      return [part("试做对象",v.practice),part("本周的时间账",v.times + " 次 × " + v.minutes + " 分钟 = " + need + " 分钟。你能拿出 " + v.budget + " 分钟，" + (need>v.budget ? "还差 " + (need-v.budget) + " 分钟。" : "排完后余 " + (v.budget-need) + " 分钟。")),
+        part("这周如何试",run ? "先排 " + run + " 次。第一次把准备、执行、发布分别计时，再用真实耗时重算。" : "当前时间放不下一次。先把单次做法拆小，或给本周多排 " + (v.minutes-v.budget) + " 分钟，再决定是否试做。")];
+    },
+    positioning(v) {
+      const checkable = /\d|分钟|秒|一[段份篇张次]|两[句次]|录|写|完成|交付|提交/u.test(v.end);
+      return [part("可以这样介绍","这门课适合" + v.learner + "。带着「" + v.start + "」来，课上练习完成「" + v.end + "」。"),
+        part("课堂验收","开始时保留「" + v.start + "」。结课时请学员做一次「" + v.check + "」，将结果和起点放在一起核对。"),
+        part("发招募前再问一句",checkable ? "把「" + v.end + "」发给一位目标学员，问他在什么场合用得上，记录原话。" : "目前的成果「" + v.end + "」还需要一个可观察的单位。写明完成几份什么作品，以及谁来判断完成。")];
+    },
+    diagnosis(v) {
+      if (v.tried > v.asked) reject("tried","完成试听的人数不能大于同批咨询人数。");
+      if (v.paid > v.tried) reject("paid","试听后报名人数不能大于完成试听人数。");
+      const percent=(n,d) => d ? (100*n/d).toFixed(1) + "%" : "暂无比例";
+      const before=v.asked-v.tried, after=v.tried-v.paid;
+      return [part("这批学员走到哪一步","咨询 " + v.asked + " 人 → 试听 " + v.tried + " 人 → 报名 " + v.paid + " 人。\n咨询到试听 " + percent(v.tried,v.asked) + "；试听到报名 " + percent(v.paid,v.tried) + "。"),
+        part("先翻哪份记录",v.asked===0 ? "先核实咨询记录有没有漏记，并明确这一期从哪天算起。" : (before===after ? "两个环节各有 " + before + " 人没有进入下一步。" : before>after ? "咨询后没有试听的有 " + before + " 人，先看邀约与可约时段。" : "试听后没有报名的有 " + after + " 人，先看课后反馈与报名说明。")),
+        part("下一条可查的线索","一条真实反馈是「" + v.note + "」。回到相应环节，记录下一批有几人主动说到同一件事，再决定要不要调整。")];
+    }
+  };
+  return {skills,run:(id,values) => runners[id](values)};
+});
+
+</script>
+  <script>
+/* Exercises for a teacher running an independent studio. */
+(function (root, factory) {
+  const tools = factory();
+  if (root) root.KimuStudioTools = tools;
+  if (typeof module !== "undefined" && module.exports) module.exports = tools;
+})(typeof window === "undefined" ? null : window, function () {
+  "use strict";
+
+  const business = "工作室经营", data = "数据复盘";
+  const text = (key, label, placeholder, maxLength = 180) => ({ key, label, placeholder, kind: "text", maxLength });
+  const paragraph = (key, label, placeholder) => ({ key, label, placeholder, kind: "textarea", maxLength: 720 });
+  const numeric = (key, label, placeholder, min, max, step) => ({ key, label, placeholder, kind: "number", min, max, step });
+  const count = (key, label, placeholder, max = 1000000, min = 0) => numeric(key, label, placeholder, min, max, 1);
+  const cash = (key, label, placeholder) => numeric(key, label, placeholder, 0, 1000000, 0.01);
+
+  const skills = [
+    {
+      id: "package", title: "服务边界", category: business,
+      description: "把一门课讲什么、怎样反馈、加练如何安排写成报名说明。", outputLabel: "课程交付说明",
+      fields: [
+        text("course", "课程名称", "写学员报名时会看到的名字"),
+        paragraph("lessons", "上课安排与交付", "写下课次、时长，以及学员会拿到什么"),
+        paragraph("feedback", "课后可提交什么，老师怎样反馈", "例如，每人每周交一段 60 秒语音，两个工作日内收到一次批注"),
+        paragraph("extra", "临时加练怎样安排", "例如，额外模拟面试可提前约时间，双方确认费用后安排")
+      ],
+      sample: {course:"英语面试开口小班", lessons:"四次线上小班课，每次 45 分钟。每次课后发本节表达清单。",
+        feedback:"每人每节课后可交一段 60 秒语音，我在两个工作日内给一次语音反馈。", extra:"需要单独模拟面试，可以在课后留言，等双方确认时间和费用再约。"},
+      instruction:"把老师填写的上课安排、反馈约定与临时加练办法整理成一条可发给学员的报名说明。保留原有数量与条件，给出学员能在报名前确认的一道具体问题，不替老师承诺新服务。"
+    },
+    {
+      id:"breakeven", title:"开班门槛", category:business,
+      description:"按每位学员带来的结余，算出这期最少需要几人付费。", outputLabel:"开班人数测算",
+      fields:[
+        cash("fee","每人实收学费（元）","按扣除折扣后的全期金额填"),
+        cash("perSeat","每增加一人产生的成本（元）","例如教材、逐人批改或支付手续费"),
+        cash("fixed","整期固定投入（元）","填入开班就会发生的费用，可计入固定备课报酬"),
+        count("limit","本班最多能服务几人","按真实可交付的班额填写",10000,1)
+      ],
+      sample:{fee:"360",perSeat:"60",fixed:"980",limit:"4"},
+      instruction:"计算每位学员的贡献额和覆盖整期固定投入所需的整数人数，核对班额是否可行。给出满班后按已填成本的结余或缺口，说明固定投入为零、贡献为零或负数时的含义。"
+    },
+    {
+      id:"budget", title:"招生预算", category:business,
+      description:"先给教学交付和老师报酬留足钱，再算每个报名能花多少招生费。", outputLabel:"招生支出上限",
+      fields:[
+        cash("fee","每位新学员全期实收（元）","填写优惠后能收到的学费"),
+        cash("cost","分摊到每人的交付成本（元）","含计划人数下的固定开销分摊和逐人开销"),
+        cash("keep","每人还要预留的金额（元）","例如老师报酬和风险预留，避免和交付成本重复"),
+        count("people","计划招到的付费新学员数","只计本期新增的付费者",10000,1)
+      ],
+      sample:{fee:"390",cost:"70",keep:"240",people:"6"},
+      instruction:"按每人学费减交付成本、再减预留金额，给出每位新增付费学员及目标人数下的招生预算上限。结果为负时指出零招生支出仍存在的缺口。将目标人数明确为预算假设。"
+    },
+    {
+      id:"goal", title:"目标拆解", category:business,
+      description:"从开班目标和已报名人数，倒推剩余天数里要跟进多少咨询。", outputLabel:"招生倒推表",
+      fields:[
+        count("target","本期目标付费人数","填写这期准备招收的人数"),
+        count("paid","目前已付费人数","按去重学员计"),
+        count("days","还可招生几天","含今天，截止后填 0",366),
+        count("previousLeads","上次同类班有效咨询人数","同一观察期的去重咨询，第一次开班可填 0"),
+        count("previousPaid","这些咨询者中最终付费的人数","仅计来自上述咨询的人")
+      ],
+      sample:{target:"12",paid:"5",days:"5",previousLeads:"24",previousPaid:"6"},
+      instruction:"先计算还差多少名学员，再使用上次同类班的咨询到付费比例倒推所需咨询数，向上取整并拆到剩余天数。清楚区分目标和预测，先前无咨询或无报名时不推算漏斗。"
+    },
+    {
+      id:"schedule", title:"备课排期", category:business,
+      description:"把示范、跟练题和试讲排进每天的备课时间，找出开课前的缺口。", outputLabel:"备课时间表",
+      fields:[
+        count("days","开课前还有几个备课日","今天还有时间可计入，开课日按实际情况计",366),
+        count("daily","每个备课日可用几分钟","只填可专心备课的时段，按每天相同的预算估算",1440),
+        count("example","准备教学示范还需多少分钟","例句、动作或解题范例；已经完成可填 0",100000),
+        count("exercise","设计学员跟练还需多少分钟","练习、参考答案、反馈口令",100000),
+        count("rehearse","完整试讲还需多少分钟","对手机计时讲一遍并调整",100000)
+      ],
+      sample:{days:"3",daily:"40",example:"45",exercise:"30",rehearse:"20"},
+      instruction:"按示范、跟练、完整试讲的顺序，在每日固定分钟预算中顺排任务，任务可跨天。指出开讲前的可用分钟、需要分钟与余缺，区分日序估算和真实日历。"
+    },
+    {
+      id:"channel", title:"渠道比较", category:data,
+      description:"把两个招生渠道的报名比例和每名付费学员的现金成本并排看。", outputLabel:"渠道对照表",
+      fields:[
+        text("nameA","渠道 A 名称","例如视频号试听直播",60),
+        count("leadsA","A 渠道去重咨询人数","同一招生期，按同一归属规则计人"),
+        count("paidA","A 的咨询者中实际付费人数","每人只归属一个渠道"),
+        cash("spendA","A 渠道招生现金支出（元）","只计这个渠道在本期的直接招生开销"),
+        text("nameB","渠道 B 名称","例如公众号课后练习",60),
+        count("leadsB","B 渠道去重咨询人数","和 A 采用相同观察期"),
+        count("paidB","B 的咨询者中实际付费人数","只计 B 渠道上述咨询者"),
+        cash("spendB","B 渠道招生现金支出（元）","填写与 A 相同口径的开销")
+      ],
+      sample:{nameA:"视频号试听直播",leadsA:"20",paidA:"4",spendA:"120",nameB:"公众号课后练习",leadsB:"12",paidB:"3",spendB:"45"},
+      instruction:"按各自咨询者为分母计算报名比例，再用直接招生支出除以付费人数算每名付费学员的现金获客成本。比较两项指标，标明无法计算的分母，给出下一次核对渠道归属或投入的行动。"
+    },
+    {
+      id:"retention", title:"续课复盘", category:data,
+      description:"把到期学员的已续、待确认和其余人数分开，跟踪这期续课进度。", outputLabel:"续课跟进单",
+      fields:[
+        text("course","本期学员可以续哪门课","写清原班和承接课程",140),
+        count("eligible","本期已到续课节点的人数","同一批符合续课条件的到期学员"),
+        count("renewed","其中已付费续课的人数","只计已经付下一期学费的人"),
+        count("pending","其中仍待确认的人数","和已付费人数互不重叠")
+      ],
+      sample:{course:"英语面试开口班 → 英文追问练习班",eligible:"12",renewed:"5",pending:"4"},
+      instruction:"将到期学员按已付费续课、待确认及其余状态汇总。给出目前续课率与仅在待确认者全部续费时的情景比例，区分当前事实与假设，给出一次可实际开展的学员跟进。"
+    },
+    {
+      id:"experiment", title:"内容实验", category:data,
+      description:"同一个教学题试两种讲法，用同一项跟练动作对照结果。", outputLabel:"教学内容实验单",
+      fields:[
+        text("change","B 版只改了哪一处","例如，把自我介绍的跟读示范从结尾挪到开头",240),
+        text("metric","怎样算一人完成练习","例如，听完后提交一段包含姓名和行业的自我介绍",240),
+        count("seenA","接触 A 版的去重人数","按同一时间窗口统计"),
+        count("doneA","A 版中完成该动作的人数","只计上面那批人，每人只记一次"),
+        count("seenB","接触 B 版的去重人数","沿用 A 版分母口径"),
+        count("doneB","B 版中完成该动作的人数","和 A 版采用同一个完成标准")
+      ],
+      sample:{change:"把第一遍英语示范从讲解结尾移到开头",metric:"提交一段包含自己名字和行业的语音",seenA:"48",doneA:"12",seenB:"50",doneB:"16"},
+      instruction:"用同一达标定义比较两版教学内容的完成比例。显示原始人数及 B 相对 A 的百分点差，分母为零时指出缺项。单轮结果用于提出重复验证的下一步，不推断个体效果或因果。"
+    }
+  ];
+
+  const formatter = new Intl.NumberFormat("zh-CN", { maximumFractionDigits:2 });
+  const n = value => formatter.format(value);
+  const cents = value => Math.round(value * 100);
+  const yuan = valueInCents => n(valueInCents / 100) + " 元";
+  const section = (title, body) => ({ title, body });
+  function invalid(field, message) { const error = new Error(message); error.field = field; throw error; }
+  function subset(part, whole, key, message) { if (part > whole) invalid(key, message); }
+  function rate(part, whole) {
+    if (!whole) return "暂无法计算（分母为 0）";
+    const value = 100 * part / whole;
+    return value > 0 && value < 0.01 ? "低于 0.01%" : n(value) + "%";
+  }
+
+  function service(v) {
+    return [
+      section(v.course + " · 报名说明", "上课安排\n" + v.lessons + "\n\n课后反馈\n" + v.feedback + "\n\n临时加练\n" + v.extra),
+      section("报名时让学员核对", "请学员用自己的话说一遍：报「" + v.course + "」后，会收到哪些课内材料？课后要把什么交给老师？如果还要加练，第一步怎么约？哪一问答不出来，就和学员一起补清对应的约定。")
+    ];
+  }
+
+  function breakeven(v) {
+    const margin = cents(v.fee) - cents(v.perSeat);
+    const fixed = cents(v.fixed), full = margin * v.limit - fixed;
+    let seats, decision;
+    if (margin > 0) {
+      const minimum = Math.max(1, Math.ceil(fixed / margin));
+      seats = "至少 " + n(minimum) + " 位付费学员";
+      decision = "按实际开课至少 1 人计算。" + (minimum > v.limit
+        ? "这个门槛比班额多 " + n(minimum - v.limit) + " 人，当前班额内无法覆盖投入。"
+        : "班额 " + n(v.limit) + " 人可以覆盖该门槛。");
+    } else if (margin === 0 && fixed === 0) {
+      seats = "1 位即可收支相抵"; decision = "固定投入为零，每多一人收入和新增成本相等。各人数档均无结余。";
+    } else {
+      seats = "当前收费无法覆盖开班投入"; decision = margin < 0 ? "每多收一人，缺口增加 " + yuan(-margin) + "。先调整收费或逐人交付成本。" : "每人学费全部用于逐人成本，仍有 " + yuan(fixed) + " 固定投入待覆盖。";
+    }
+    return [
+      section(seats, "每人实收 " + yuan(cents(v.fee)) + "，减逐人成本 " + yuan(cents(v.perSeat)) + "，每人贡献 " + yuan(margin) + "。整班固定投入 " + yuan(fixed) + "。\n" + decision),
+      section("满班时的账", "班额 " + n(v.limit) + " 人 × 每人贡献 " + yuan(margin) + "，再减固定投入 " + yuan(fixed) + "。满班" + (full >= 0 ? "结余 " + yuan(full) : "仍差 " + yuan(-full)) + "。"),
+      section("开班前核对", "把已付费人数和门槛对照。若固定投入里只填了现金开支，另把想留给自己的备课和授课报酬计入固定投入，再核算一次。")
+    ];
+  }
+
+  function budget(v) {
+    const residual = cents(v.fee) - cents(v.cost) - cents(v.keep);
+    const available = Math.max(0, residual);
+    return [
+      section("每新增一名付费学员，招生最多可花 " + yuan(available), "每人实收 " + yuan(cents(v.fee)) + " − 交付成本 " + yuan(cents(v.cost)) + " − 计划预留 " + yuan(cents(v.keep)) + " = " + yuan(residual) + "。"),
+      section("按目标人数安排整期预算", n(v.people) + " 位付费新学员 × " + yuan(available) + "，整期招生预算上限为 " + yuan(available * v.people) + "。" +
+        (residual < 0 ? "即使招生不花钱，每人预留仍少 " + yuan(-residual) + "，按目标人数合计差 " + yuan(-residual * v.people) + "。" : "这个上限按目标人数全部付费测算。")),
+      section("开始花钱前", "约定每次核账时记录招生累计支出和实际新增付费人数。实际人数变化时，先重新分摊整期交付成本，再用更新后的数字算预算。")
+    ];
+  }
+
+  function goal(v) {
+    subset(v.previousPaid, v.previousLeads, "previousPaid", "上次从这些咨询中付费的人数不能超过上次咨询人数。");
+    const gap = Math.max(0, v.target - v.paid);
+    let plan;
+    if (!gap) plan = "本期付费人数已达到目标。先核对排课和逐人反馈时间，再决定是否继续收人。";
+    else if (!v.days) plan = "招生期已截止，仍差 " + n(gap) + " 位。先决定按当前人数开班、调整目标或重设截止时间。";
+    else if (!v.previousPaid) plan = v.previousLeads ? "上次有效咨询没有产生付费，暂时无法据此倒推。先回看真实咨询里卡住的一步，并记录本期结果。" : "还没有可用的历史咨询样本。先记录一轮有效咨询和对应付费人数，再倒推跟进量。";
+    else {
+      const leads = Math.ceil(gap * v.previousLeads / v.previousPaid);
+      const base = Math.floor(leads / v.days), extra = leads % v.days;
+      const schedule = extra ? n(extra) + " 天每天 " + n(base + 1) + " 位，其余 " + n(v.days - extra) + " 天每天 " + n(base) + " 位" : "每天 " + n(base) + " 位";
+      plan = "沿用上次的咨询到付费比例，需新增约 " + n(leads) + " 位有效咨询（人数向上取整）。余下 " + n(v.days) + " 天可排为" + schedule + "。这里把缺口都交给新增咨询；若已有在跟进的人，先单列他们的进展。";
+    }
+    return [section("离本期目标还差 " + n(gap) + " 人", "目标 " + n(v.target) + " 人，目前已付费 " + n(v.paid) + " 人，招生余 " + n(v.days) + " 天。"),
+      section("参考上一次招生", "上次咨询 " + n(v.previousLeads) + " 人，其中 " + n(v.previousPaid) + " 人付费。咨询到付费比例　" + rate(v.previousPaid, v.previousLeads) + "。"),
+      section("接下来怎样安排", plan)];
+  }
+
+  function schedule(v) {
+    const tasks = [["教学示范",v.example],["学员跟练",v.exercise],["完整试讲",v.rehearse]];
+    const needed = v.example + v.exercise + v.rehearse, left = v.days * v.daily - needed;
+    let used = 0;
+    const parts = tasks.map(([name, minutes]) => {
+      if (!minutes) return name + "　已完成或本次无需安排";
+      if (!v.daily) return name + "　待排 " + n(minutes) + " 分钟";
+      const start = used; used += minutes;
+      const first = Math.floor(start / v.daily) + 1, last = Math.floor((used - 1) / v.daily) + 1;
+      const end = (used - 1) % v.daily + 1;
+      return name + "　" + n(minutes) + " 分钟\n第 " + n(first) + " 天的第 " + n(start % v.daily + 1) + " 分钟开始，到第 " + n(last) + " 天的第 " + n(end) + " 分钟完成" + (last > v.days ? "（超过开课前的备课日）" : "");
+    });
+    const next = !needed ? "本表三项均已完成或本次无需准备。把下一次试讲时间记到日历上即可。" : left < 0 ? "尚缺 " + n(-left) + " 分钟。先在真实日历里补出时段，或明确哪项已有材料可以复用，再重排。" : "按以上顺序放进日历，仍可留出 " + n(left) + " 分钟处理临时调整。";
+    return [section("开课前的时间", n(v.days) + " 个备课日 × 每天 " + n(v.daily) + " 分钟，可用 " + n(v.days * v.daily) + " 分钟；三项合计需要 " + n(needed) + " 分钟。"),
+      section("按先后顺序排进日历", parts.join("\n\n")), section("排完后", next)];
+  }
+
+  function channel(v) {
+    const norm = value => value.normalize("NFKC").replace(/\s+/gu,"").toLowerCase();
+    if (norm(v.nameA) === norm(v.nameB)) invalid("nameB","给两个渠道填写不同的名称，便于核对来源。");
+    subset(v.paidA,v.leadsA,"paidA","A 渠道的付费人数不能超过该渠道咨询人数。");
+    subset(v.paidB,v.leadsB,"paidB","B 渠道的付费人数不能超过该渠道咨询人数。");
+    const a = {name:v.nameA, leads:v.leadsA, paid:v.paidA, spend:cents(v.spendA)};
+    const b = {name:v.nameB, leads:v.leadsB, paid:v.paidB, spend:cents(v.spendB)};
+    function line(c) {
+      return section(c.name, n(c.leads) + " 人咨询，" + n(c.paid) + " 人付费，报名比例 " + rate(c.paid,c.leads) + "。\n现金支出 " + yuan(c.spend) + "。每位付费学员的直接招生现金成本　" + (c.paid ? "约 " + yuan(c.spend / c.paid) : "暂无法计算（尚无付费者）") + "。");
+    }
+    const rateDiff = a.paid * b.leads - b.paid * a.leads;
+    const costDiff = a.spend * b.paid - b.spend * a.paid;
+    const compareRate = !a.leads || !b.leads ? "得等两边都有咨询，才能比较报名比例。" : rateDiff === 0 ? "本期两个渠道的报名比例相同。" : "本期「" + (rateDiff > 0 ? a.name : b.name) + "」的咨询到报名比例更高。";
+    const compareCost = !a.paid || !b.paid ? "等两边均出现付费，再比较每人的招生成本。" : costDiff === 0 ? "两边每名付费者的现金成本相同。" : "「" + (costDiff < 0 ? a.name : b.name) + "」的每名付费者现金成本更低。";
+    return [line(a),line(b),section("下次怎样核对", compareRate + compareCost + "核对重复咨询来自哪里，并记下每个渠道占用的老师工时，再安排下一次招生。")];
+  }
+
+  function retention(v) {
+    subset(v.renewed,v.eligible,"renewed","已续课人数不能超过这批到期学员。");
+    subset(v.pending,v.eligible-v.renewed,"pending","待确认与已续课不能重复，两项合计不能超过到期人数。");
+    const other = v.eligible - v.renewed - v.pending;
+    const scenario = !v.eligible ? "还没有学员到达续课节点。先明确下一批学员的到期时间。" : v.pending ?
+      "如果待确认的 " + n(v.pending) + " 人全部续费，且其余人的状态不变，则共有 " + n(v.renewed + v.pending) + " 人续费，占 " + rate(v.renewed + v.pending,v.eligible) + "。这只是一种情景。" :
+      "这批当前没有待确认学员。固定同一观察期，把已续人数与到期人数作为本期基准。";
+    return [section(v.course + " · 当前续课进度", "到期 " + n(v.eligible) + " 人，已付费续课 " + n(v.renewed) + " 人，当前续课率 " + rate(v.renewed,v.eligible) + "。"),
+      section("分开记录三种状态", "已续课　" + n(v.renewed) + " 人\n待确认　" + n(v.pending) + " 人\n其他状态　" + n(other) + " 人。按实际反馈标注，先保留未知原因。"),
+      section("下一次跟进", scenario + (v.pending ? "逐一记下待确认者需要补充的课程信息和双方约好的答复时间。" : ""))];
+  }
+
+  function experiment(v) {
+    subset(v.doneA,v.seenA,"doneA","A 版完成练习的人数不能超过接触该版的人数。");
+    subset(v.doneB,v.seenB,"doneB","B 版完成练习的人数不能超过接触该版的人数。");
+    let finding;
+    if (!v.seenA || !v.seenB) finding = "至少有一版尚无接触人数，等两边都有记录后再算差值。";
+    else {
+      const diff = v.doneB * v.seenA - v.doneA * v.seenB;
+      const absolute = Math.abs(diff) * 100 / (v.seenA * v.seenB);
+      const magnitude = absolute < 0.01 ? "不到 0.01 个百分点" : "约 " + n(absolute) + " 个百分点";
+      finding = diff === 0 ? "这轮两版的完成比例相同。" : "这轮 B 版的完成比例比 A 版" + (diff > 0 ? "高" : "低") + magnitude + "。";
+    }
+    return [section("这轮只改一处", v.change + "\n两版都把这项动作计为完成：\n" + v.metric),
+      section("每版有多少人跟做", "A 版　" + n(v.doneA) + "／" + n(v.seenA) + " 人，" + rate(v.doneA,v.seenA) + "\nB 版　" + n(v.doneB) + "／" + n(v.seenB) + " 人，" + rate(v.doneB,v.seenB) + "\n" + finding),
+      section("下一轮怎样复验", "继续用「" + v.metric + "」计数。尽量让两组学员的起点、授课时长和观察期一致，再试一次「" + v.change + "」。本轮的差值只描述这两批记录。")];
+  }
+
+  const runners = new Map([["package",service],["breakeven",breakeven],["budget",budget],["goal",goal],
+    ["schedule",schedule],["channel",channel],["retention",retention],["experiment",experiment]]);
+  function run(id, values) {
+    const handler = runners.get(id);
+    if (!handler) throw new Error("找不到这项工作室练习。");
+    return handler(values);
+  }
+  return { skills, run };
+});
+
+</script>
+  <script>
+/* Classroom exercises are self-contained and can run with the network disconnected. */
+(function (root, factory) {
+  const modules = root ? [root.KimuContentTools, root.KimuCreatorTools, root.KimuStudioTools]
+    : [require("./content-tools.js"), require("./creator-tools.js"), require("./studio-tools.js")];
+  const catalog = factory(modules);
+  if (root) root.KimuCatalog = catalog;
+  if (typeof module !== "undefined" && module.exports) module.exports = catalog;
+})(typeof window === "undefined" ? null : window, function (modules) {
+  "use strict";
+
+  const field = (key, label, placeholder, maxLength = 180) => ({
+    key, label, placeholder, kind: "text", maxLength
+  });
+  const paragraph = (key, label, placeholder, maxLength = 720) => ({
+    key, label, placeholder, kind: "textarea", maxLength
+  });
+  const number = (key, label, placeholder, min, max, step) => ({
+    key, label, placeholder, kind: "number", min, max, step
+  });
+
+  const skills = [
+    {
+      id: "video-production", title: "口播上下分屏", category: "内容创作",
+      description: "把横屏口播做成竖屏短视频。上半屏保留原声和人物，下半屏按讲解配图解、截图或动效。",
+      outputLabel: "竖屏审片 MP4、SRT 和 ASS 字幕",
+      fields: [],
+      packageName: "kimu-video-production.zip",
+      materials: ["带原声的横屏口播 MP4", "和原片时间轴一致的 SRT 字幕"],
+      instruction: "请用 kimu-video-production 技能处理我提供的横屏口播 MP4 和同版 SRT。读取技能目录中的 SKILL.md，检查本机渲染环境，先做一段 1080×1920 的上下分屏样片。上半屏保留人物、原声和字幕，下半屏按口播内容安排图解或我提供的截图。等我确认样片后，再输出整条审片 MP4 和同一时间轴的 SRT、ASS 字幕。"
+    },
+    {
+      id: "topic", title: "选题切口", category: "内容创作",
+      description: "从学员卡住的一步，挑出今天用手机能讲清楚的一题。",
+      outputLabel: "微课选题单",
+      fields: [
+        field("reader", "你想教谁，遇到了什么场合", "例如，明天要参加英语面试的在职学员", 140),
+        field("question", "学员会怎样开口问", "用学员的口吻写下一个具体问题", 200),
+        paragraph("evidence", "你准备在课上示范什么", "写一句范例或一个解题步骤，可以用 ___ 留出填空", 540)
+      ],
+      sample: {
+        reader: "准备英语面试、能写自我介绍但开口会卡住的在职学员",
+        question: "背了半页英文自我介绍，一开口就忘，第一句怎么说？",
+        evidence: "Hi, I’m ___. I work in ___. 第一处填自己的名字，第二处填自己的行业。"
+      },
+      instruction: "你在帮一位独立教师备一段可以直接用手机讲的微课。根据老师填写的学员、提问和示范，给出一个可以当场回答的选题、老师能说出口的一句开场、一段示范和一道能立刻跟做的练习。标明学员怎样自行检查。只使用填入的教学材料，不编造真实学员、教学成果、数据或证言。"
+    },
+    {
+      id: "opening", title: "口播开头", category: "内容创作",
+      description: "同一段讲解试两种开场，一次先问，一次先带着学员做。",
+      outputLabel: "试讲开场稿",
+      fields: [
+        field("question", "学员上课前最想问什么", "例如，自我介绍的第一句怎么说？", 200),
+        field("shot", "老师可以说给学员听的示范", "写下你能直接念出来的一句示范或讲解", 260),
+        field("action", "要让学员当场做哪一步", "例如，换成自己的名字和行业，再开口说一次", 200)
+      ],
+      sample: {
+        question: "背了半页英文自我介绍，一开口就忘，第一句怎么说？",
+        shot: "Hi, I’m Lin. I work in education.",
+        action: "换成自己的名字和行业，把这两句连起来说一遍"
+      },
+      instruction: "替独立教师写两段对着手机就能念的开场。一版从学员问题切入，一版先让学员做一次。自然衔接老师自己提供的示范原句和课堂动作，给学员留开口时间。使用第一人称讲课语气，不编造人物经历、班级规模或成绩。"
+    },
+    {
+      id: "script", title: "口播体检", category: "内容创作",
+      description: "试算讲解和跟读要多久，找出需要换气、需要留白的一句。",
+      outputLabel: "试讲体检单",
+      fields: [
+        paragraph("script", "准备对手机说的讲稿", "粘贴原稿。要给学员时间时，用 [停5秒] 标记", 6000),
+        number("seconds", "这段试讲有几秒", "例如 30，包含跟练时间", 1, 3600, 1),
+        field("action", "最后想让学员做什么", "例如，换成自己的行业，再说一次", 200)
+      ],
+      sample: {
+        script: "背了一段英文自我介绍，开口却卡住了？我们今天只练两句。先听我说。Hi, I’m Lin. I work in education. 轮到你，把 Lin 换成自己的名字，把 education 换成自己的行业，再试着把两句连起来。[停5秒] 合上笔记，用自己的名字和行业再说一次。",
+        seconds: "25", action: "用自己的名字和行业再说一次"
+      },
+      instruction: "审读一段独立教师用手机讲的短课，引用稿件原句检查第一次示范、跟做口令和等候时间。用用户的时长目标提出一处具体删改，保留老师的原意和中外文例句。把明确写出的静默时间计入预算。标明估算值与需要实读确认的部分。"
+    },
+    {
+      id: "offer", title: "课程报价", category: "工作室经营",
+      description: "把讲课、备课和反馈都算进去，看一期开班要收多少，每人该报多少。",
+      outputLabel: "课程报价单",
+      fields: [
+        field("scope", "一期课具体包含什么", "写明课次、每次时长和答疑反馈范围", 300),
+        number("hours", "老师整期总投入（小时）", "授课、备课、逐人反馈、班务的总和", 0.01, 10000, 0.01),
+        number("rate", "老师的目标时薪（元）", "按每个实际投入的工作小时计", 0.01, 100000, 0.01),
+        number("cost", "整期现金支出（元）", "场地、平台或资料费用等，可填 0", 0, 1000000, 0.01),
+        number("seats", "按几位付费学员核算", "一对一填 1，小班填预计付费人数", 1, 10000, 1)
+      ],
+      sample: {
+        scope: "英语面试开口小班，共 4 次线上课，每次 60 分钟。每次课后每人可交 1 段语音，老师反馈 1 次。",
+        hours: "8", rate: "180", cost: "120", seats: "4"
+      },
+      instruction: "根据这一期开课范围、老师实际工时、目标时薪、现金支出和预计付费人数，算出整班目标收入与每位全期学费，并写一份可发送的课程报价。列出工时是否覆盖了备课、课后反馈等。用已给出的投入做人数敏感性测算，说明假设。不要称计算结果为市场价或编造报名记录。"
+    },
+    {
+      id: "capacity", title: "排课测算", category: "工作室经营",
+      description: "扣除本周固定安排和备课反馈，算出还腾得出几次完整的课。",
+      outputLabel: "本周排课表",
+      fields: [
+        number("available", "本周可工作的总时间（小时）", "包含已经安排的工作时间", 0, 168, 0.01),
+        number("booked", "已有安排占用的时间（小时）", "现有课程、备课反馈、直播或行政的合计", 0, 168, 0.01),
+        number("perOrder", "另开一次课的完整用时（小时）", "一次课的授课、备课和全班反馈合计", 0.01, 168, 0.01)
+      ],
+      sample: { available: "16", booked: "9", perOrder: "2" },
+      instruction: "按本周总工时、已占用时间与一次课的完整用时，计算这一周的新增课次上限、排满后余量和再多排一次课的缺口。一次课的工时包含这次授课、备课和反馈。区分课次、整期班和学员人数。实际约课需要老师与学员可用时间相交，不虚构具体时段。"
+    },
+    {
+      id: "review", title: "直播复盘", category: "数据复盘",
+      description: "跟着同一批人，从试听直播看到咨询和报名，决定下次课试着改哪一步。",
+      outputLabel: "直播招生复盘",
+      fields: [
+        number("viewers", "这场直播的去重观看人数", "同一场直播，同一人多次进入仍计 1 人", 0, 100000000, 1),
+        number("inquiries", "观看者中咨询课程的人数", "在约定观察期内咨询这期课的人数", 0, 100000000, 1),
+        number("orders", "咨询者中已付费报名的人数", "同一批咨询者里，已经付费的去重人数", 0, 100000000, 1)
+      ],
+      sample: { viewers: "120", inquiries: "12", orders: "4" },
+      instruction: "帮助独立教师复盘一场试听直播。根据同一批人的去重观看、课程咨询与付费报名，计算每一环的比例，写明分母与观察期口径。用可查的实际提问或单变量试验指导下一场，不凭比率推断学员动机、营收或教学效果。"
+    }
+  ];
+
+  function invalid(key, message) {
+    const err = new Error(message);
+    err.field = key;
+    throw err;
+  }
+
+  function parseInputs(skill, inputs) {
+    const values = {};
+    for (const f of skill.fields) {
+      const entry = String(inputs[f.key] ?? "").trim();
+      if (!entry) invalid(f.key, "请填写「" + f.label + "」。");
+      if (f.kind !== "number") {
+        if (entry.length > f.maxLength) invalid(f.key, "「" + f.label + "」最多可填 " + f.maxLength + " 个字符。");
+        values[f.key] = entry;
+        continue;
+      }
+      const normalized = entry.normalize("NFKC");
+      const validFormat = f.step === 1 ? /^\d+$/ : /^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/;
+      if (!validFormat.test(normalized)) {
+        invalid(f.key, "「" + f.label + "」请填写" + (f.step === 1 ? "非负整数。" : "非负数字，最多两位小数。"));
+      }
+      const numeric = Number(normalized);
+      if (!Number.isFinite(numeric) || numeric < f.min || numeric > f.max) {
+        invalid(f.key, "「" + f.label + "」请填 " + f.min + " 到 " + f.max + " 之间的数。");
+      }
+      values[f.key] = numeric;
+    }
+    return values;
+  }
+
+  const section = (title, body) => ({ title, body });
+  const cleanEnd = text => text.trim().replace(/[。！？，、；：!?,;:.\s]+$/u, "");
+  const say = text => /[。！?？!.…]$/u.test(text.trim()) ? text.trim() : text.trim() + "。";
+  const num = value => new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 }).format(value);
+  const hundredths = value => Math.round(value * 100);
+
+  function topic(v) {
+    const question = cleanEnd(v.question) + "？";
+    const blanks = (v.evidence.match(/_{2,}|＿{2,}/gu) || []).length;
+    const stepped = /先.{1,80}(再|然后)/su.test(v.evidence);
+    let exercise, check, title;
+    if (blanks) {
+      title = "先把这 " + num(blanks) + " 个空填成自己的答案";
+      exercise = "给学员留几秒，把示范里的 " + num(blanks) + " 处空格逐一填满，再从头完整说一遍。";
+      check = "把示范遮住，请学员用自己的答案再答一次。记下最容易停住的那个空，下次集中练它。";
+    } else if (stepped) {
+      title = "跟着老师，把第一步单独做一遍";
+      exercise = "把示范分作两次。先讲到第一个动作结束就停下来，让学员跟做，再接后面的步骤。";
+      check = "请学员自己完成第一步，接着说出下一步该做什么。把仍然说不清的一步留给下一次练习。";
+    } else {
+      title = "听一个例子，自己试一遍";
+      exercise = "先把示范完整讲一次。请学员换成与自己有关的一个细节，再独立试一遍。";
+      check = "让学员说出自己刚才改了哪个细节，再回到开场的问题，用一句话作答。";
+    }
+    return [
+      section("今天可以开讲的题目", question + title),
+      section("讲给谁听", v.reader + "。开场直接用学员的问题「" + question + "」"),
+      section("用手机讲这一段", "先示范\n" + v.evidence + "\n\n把话交给学员\n" + exercise),
+      section("结束前怎样检查", check)
+    ];
+  }
+
+  function opening(v) {
+    const question = cleanEnd(v.question) + "？";
+    const demonstration = say(v.shot);
+    const action = say(v.action);
+    return [
+      section("A 稿 · 从学员的问题开始", "“" + question + "”今天我们一起试一次。先听我说。\n" + demonstration + "\n轮到你了。" + action + "\n〔留几秒，让学员做完〕"),
+      section("B 稿 · 先让学员出声", "先给你几秒。" + action + "\n〔等学员试一次〕\n刚才停在哪儿了？听我做一遍。\n" + demonstration + "\n按刚才的方法，再试一次。"),
+      section("怎样选这段开场", "如果学员还在判断这节课和自己有什么关系，试 A 稿。如果学员是来跟练的，试 B 稿。两版都用同一个动作「" + cleanEnd(v.action) + "」，试讲时留意学员有没有时间把它做完。")
+    ];
+  }
+
+  // Counts a Han character or a non-Han word. Apostrophes and hyphens within a word stay together.
+  function speechStats(text) {
+    const tokens = text.match(/\p{Script=Han}|(?:(?!\p{Script=Han})[\p{L}\p{N}])+(?:[’'-](?:(?!\p{Script=Han})[\p{L}\p{N}])+)*/gu) || [];
+    const han = tokens.filter(token => /\p{Script=Han}/u.test(token)).length;
+    const words = tokens.length - han;
+    return { units: tokens.length, seconds: han / 4 + words / 2.5 };
+  }
+
+  function script(v) {
+    let silence = 0;
+    const spoken = v.script.replace(/(?:\[|【)\s*停\s*(\d+(?:\.\d{1,2})?)\s*秒\s*(?:\]|】)/gu, (_, seconds) => {
+      const duration = Number(seconds);
+      if (!Number.isFinite(duration) || duration > 3600) invalid("script", "单处跟练留白请填 0 到 3600 秒。");
+      silence += duration;
+      return "\n";
+    });
+    const pieces = spoken.split(/(?<=[。！？!?])|(?<=\.)(?=\s|$)|\n+/u).map(t => t.trim()).filter(t => speechStats(t).units);
+    if (!pieces.length) invalid("script", "请填写可以读出声的讲稿，单独的留白标记无法试算。");
+    const longest = pieces.reduce((best, s) => speechStats(s).seconds > speechStats(best).seconds ? s : best);
+    const last = pieces[pieces.length - 1];
+    const voice = speechStats(spoken).seconds;
+    const total = Math.ceil(voice + silence);
+    const diff = total - v.seconds;
+    const bends = longest.split(/(?<=[，,；;：:])/u).map(s=>s.trim()).filter(s=>speechStats(s).units);
+    let readingTip = "试着把这句一口气说完。口令说完再停，让学员能听全再开始跟练。";
+    if (bends.length > 1) {
+      let split = 1, elapsed = 0, nearest = Infinity;
+      for (let i = 1; i < bends.length; i++) {
+        elapsed += speechStats(bends[i - 1]).seconds;
+        const distance = Math.abs(elapsed - speechStats(longest).seconds / 2);
+        if (distance < nearest) { nearest = distance; split = i; }
+      }
+      readingTip = "试读时在两行之间换气\n" + bends.slice(0, split).join(" ") + "\n" + bends.slice(split).join(" ");
+    }
+    const norm = text => text.normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
+    if (!norm(v.action)) invalid("action", "请写出想让学员做的具体动作。");
+    const included = norm(last).includes(norm(v.action));
+    return [
+      section("整段约 " + num(total) + " 秒", "讲解约 " + num(voice) + " 秒，明确标出的跟练留白 " + num(silence) + " 秒。目标 " + num(v.seconds) + " 秒，" + (diff > 0 ? "约超出 " + num(diff) + " 秒，先试着缩短最长的讲解句。" : diff < 0 ? "约余 " + num(-diff) + " 秒，可在试读时留给学员。" : "预计刚好用完这段时间。") + "\n本练习按每秒 4 个汉字、每分钟 150 个外文词粗估，换气和跟读以手机实录为准。"),
+      section("最占时间的一句", "「" + longest + "」\n\n" + readingTip),
+      section("学员有没有收到口令", "收尾原句\n「" + last + "」\n\n" + (included ? "能在收尾逐字找到目标动作「" + v.action + "」。试讲时听听学员能否照着做。" : "你设定的动作是「" + v.action + "」。它没有逐字出现在最后一句，试读时核对学员能否从结尾听明白。") + (silence ? "" : "\n原稿未标注跟练留白。需要等待时，在相应句后写 [停5秒]，再算一次。"))
+    ];
+  }
+
+  function offer(v) {
+    const wage = Math.ceil(hundredths(v.hours) * hundredths(v.rate) / 100);
+    const required = wage + hundredths(v.cost);
+    const perSeat = Math.ceil(required / v.seats);
+    const actual = v.seats * perSeat;
+    const fewer = v.seats - 1;
+    const change = fewer
+      ? "若只招到 " + num(fewer) + " 人，工时和现金支出仍按本表固定，每人全期需 " + num(Math.ceil(required / fewer) / 100) + " 元才能达到同一目标。"
+      : "现在按一对一测算。如果改成两人班，请先重估两人的批改和反馈时间，再调整人数重新算。";
+    return [
+      section("每人全期学费　¥" + num(perSeat / 100), "老师整期 " + num(v.hours) + " 小时 × ¥" + num(v.rate) + "／小时 = ¥" + num(wage / 100) + "\n整期现金支出 ¥" + num(v.cost) + "，目标收入合计 ¥" + num(required / 100) + "\n按 " + num(v.seats) + " 人分摊，每人价格向上取到分，预计合计收款 ¥" + num(actual / 100) + "。"),
+      section("给学员的报价草稿", say(v.scope) + "\n这期课程的学费是每人 " + num(perSeat / 100) + " 元，包含上述课程和反馈。你可以先确认时间与学习内容，再决定是否报名。"),
+      section(fewer ? "少一位报名会怎样" : "如果改变班级规模", change + "\n当前报价仅覆盖已填写的投入。改班额或增加作业反馈时，记得一起调整老师的总工时。")
+    ];
+  }
+
+  function capacity(v) {
+    const budget = hundredths(v.available), busy = hundredths(v.booked), lesson = hundredths(v.perOrder);
+    const free = budget - busy;
+    const count = Math.floor(Math.max(0, free) / lesson);
+    const remaining = free - count * lesson;
+    return [
+      section("本周最多再排 " + num(count) + " 次课", "本周工作预算 " + num(v.available) + " 小时，固定安排 " + num(v.booked) + " 小时。" + (free >= 0 ? "可以留给新课的时间是 " + num(free / 100) + " 小时。" : "已有安排已经超排 " + num(-free / 100) + " 小时。")),
+      section("这几次课要占用多少", num(count) + " 次课 × 每次完整用时 " + num(v.perOrder) + " 小时 = " + num(count * lesson / 100) + " 小时\n" + (remaining >= 0 ? "排满后还余 " + num(remaining / 100) + " 小时。" : "仍有 " + num(-remaining / 100) + " 小时的旧安排需要挪出。") + "每一次都包含本次授课、备课和反馈。"),
+      section("给学员约时间前", "再多排一次，本周缺 " + num((lesson - remaining) / 100) + " 小时。这个上限按工时合计，落到日历上还要确认双方都有完整的上课时段。一期含多次课时，要逐周检查可用课次。")
+    ];
+  }
+
+  function conversion(numerator, denominator) {
+    if (!denominator) return "暂无比例（分母为 0）";
+    const value = 100 * numerator / denominator;
+    return value > 0 && value < 0.01 ? "低于 0.01%" : num(value) + "%";
+  }
+
+  function review(v) {
+    if (v.inquiries > v.viewers) invalid("inquiries", "咨询人数不能超过这场直播的去重观看人数，请核对统计口径。");
+    if (v.orders > v.inquiries) invalid("orders", "这批咨询者中的付费报名人数不能超过咨询人数。");
+    let next;
+    if (!v.viewers) next = "本次没有记录到观看。先核对场次、观察时间与后台人数口径，确认有观看数据后再判断咨询情况。";
+    else if (!v.inquiries) next = "下次讲同一题，把结尾的课程咨询方式具体说一次。保留试听内容和观察周期，记录是否有人来问，以及对方问的原话。";
+    else if (!v.orders) next = "先读完这 " + num(v.inquiries) + " 位咨询者留下的实际问题。挑一个重复的问题，把答复加到下次试听结尾，再看同一观察期有没有付费报名。";
+    else next = "从这 " + num(v.inquiries) + " 位咨询者的真实提问里选一个高频问题。下场同题直播只加上这段回答，按同样的观察期记下咨询和付费报名人数。";
+    return [
+      section("从试听到报名", num(v.viewers) + " 人观看 → " + num(v.inquiries) + " 人咨询 → " + num(v.orders) + " 人付费报名\n观看到咨询　" + conversion(v.inquiries, v.viewers) + "\n咨询到报名　" + conversion(v.orders, v.inquiries) + "\n观看到报名　" + conversion(v.orders, v.viewers)),
+      section("还有哪一步可以查", "观看后未记为咨询　" + num(v.viewers - v.inquiries) + " 人\n已咨询尚未付费报名　" + num(v.inquiries - v.orders) + " 人\n这些人数只描述同一批观看者在观察期内走到了哪一步。报名原因可从实际提问和后续反馈中核对。"),
+      section("下场试听试一次", next)
+    ];
+  }
+
+  const runners = { topic, opening, script, offer, capacity, review };
+  for (const extra of modules) {
+    for (const skill of extra.skills) {
+      skills.push(skill);
+      runners[skill.id] = values => extra.run(skill.id, values);
+    }
+  }
+  function runLocal(skillId, inputs) {
+    const skill = skills.find(item => item.id === skillId);
+    if (!skill || !runners[skillId]) throw new Error("找不到这个课堂技能。");
+    return runners[skillId](parseInputs(skill, inputs || {}));
+  }
+
+  return { skills, runLocal };
+});
+
+</script>
+  <script>
+(() => {
+  "use strict";
+  const { skills, runLocal } = window.KimuCatalog;
+  const $ = (id) => document.getElementById(id);
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
+  const recordKey = "kimu.studio.saved.v1";
+  const states = new Map();
+  let category = "全部", current = null, demoPending = false, aiAvailable = false, installed = [];
+  let searchText = "", libraryReturn = null;
+  let aiJob = null, toastTimer;
+  const installedNotes = {
+    topic:"用学员的问题定题，分析老师先示范哪一步、再怎么带练。",
+    opening:"围绕已定的讲课方向，打磨第一句示范和学员能跟做的小练习。",
+    script:"从学员听课的角度，检查稿件衔接、信息密度和口播节奏。"
+  };
+  const iconPaths = {
+    "video-production": ["M9 4h14a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 16h18m-11-8 6 3-6 3zm-2 13h8m-8 3h5"],
+    topic: ["M15 5H8a3 3 0 0 0-3 3v7m0 4v5a3 3 0 0 0 3 3h6M19 5h5a3 3 0 0 1 3 3v5", "M23 16a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM21 21l7 7"],
+    opening: ["M6 9l5 2 13-6v22l-13-6-5 1zM11 11v10m0 0 3 7h4l-3-6m12-9 3-2m-3 7h3"],
+    script: ["M5 13v7m5-11v15m5-19v22m5-17v13m5-10v7m5-5v3"],
+    offer: ["M7 3h18v26l-3-2-3 2-3-2-3 2-3-2-3 2zM11 9h10m-10 5h10m-10 6h5"],
+    capacity: ["M5 8h22v19H5zM5 13h22M11 5v6m10-6v6m-11 7h3m4 0h3m-10 5h3"],
+    review: ["M5 5v22h23M10 23v-5m6 5v-9m6 9V11M8 14l6-5 4 1 8-6"]
+  };
+  const groups = {
+    "内容创作": {en:"Content Creation", slug:"content-creation", icon:"opening", color:"#efb861", tint:"#2c261c"},
+    "课堂教学": {en:"Teaching Practice", slug:"teaching-practice", icon:"script", color:"#65d3be", tint:"#142d2a"},
+    "工作室经营": {en:"Studio Operations", slug:"studio-operations", icon:"offer", color:"#a8bde3", tint:"#1f2839"},
+    "数据复盘": {en:"Performance Review", slug:"performance-review", icon:"review", color:"#d9a6b4", tint:"#30252d"}
+  };
+  const englishTitles = {
+    "video-production":"Split-Screen Video",
+    topic:"Topic Finder", opening:"Opening Lines", script:"Script Read-through", audience:"Learner Scenarios",
+    interview:"Learner Interviews", title:"Title Comparison", cover:"Cover Copy", voice:"Plain Language",
+    resonance:"Audience Connection", value:"Topic Selection", example:"Lesson Examples", outline:"Livestream Outline",
+    rehearsal:"Guided Practice", feedback:"Assignment Feedback", positioning:"Course Positioning", offer:"Lesson Pricing",
+    capacity:"Teaching Capacity", benchmark:"Benchmark Analysis", diagnosis:"Studio Checkup", package:"Service Scope",
+    breakeven:"Break-even Enrollment", budget:"Enrollment Budget", goal:"Enrollment Targets", schedule:"Prep Schedule",
+    review:"Livestream Review", channel:"Channel Comparison", retention:"Course Renewals", experiment:"Content Experiment"
+  };
+  function tile(skill) {
+    const group = groups[skill.category];
+    const icon = iconPaths[skill.id] ? skill.id : group.icon;
+    return '<span class="tile-icon" style="--ic:' + group.color + ';--icbg:' + group.tint + '" aria-hidden="true"><canvas width="96" height="96" data-icon="' + icon + '"></canvas></span>';
+  }
+  function drawIcons(container) {
+    for (const canvas of container.querySelectorAll("canvas[data-icon]")) {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) continue;
+      ctx.scale(3, 3);
+      ctx.strokeStyle = getComputedStyle(canvas).color; ctx.lineWidth = 1.85;
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      for (const path of iconPaths[canvas.dataset.icon]) ctx.stroke(new Path2D(path));
+    }
+  }
+  function stateFor(id) {
+    if (!states.has(id)) states.set(id, { inputs: {}, sample: false, result: null });
+    return states.get(id);
+  }
+  function toast(message) {
+    clearTimeout(toastTimer); $("toast").textContent = message; $("toast").hidden = false;
+    toastTimer = setTimeout(() => { $("toast").hidden = true; }, 2600);
+  }
+  function clearFilters() {
+    category = "全部";
+    searchText = "";
+    $("skill-search").value = "";
+    showLibrary();
+  }
+  function showIndex() {
+    const index = $("collection-index");
+    if (!index) return;
+    $("skill-total").textContent = skills.length;
+    $("collection-total").textContent = Object.keys(groups).length;
+    index.innerHTML = Object.entries(groups).map(([name, group], index) => {
+      const size = skills.filter(s => s.category === name).length;
+      return '<button class="index-row" type="button" data-jump="' + group.slug + '" aria-label="跳转到' + esc(name) +
+        '" style="--row-order:' + index + ';--group-color:' + group.color + ';--group-tint:' + group.tint + '"><span class="index-name">' + esc(name) +
+        '</span><span class="index-en" lang="en">' + group.en + '</span><span class="index-count">' + size + '</span></button>';
+    }).join("");
+    index.addEventListener("click", event => {
+      const button = event.target.closest("button[data-jump]");
+      if (!button) return;
+      clearFilters();
+      const target = $("collection-" + button.dataset.jump);
+      if (target) {
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:"start"});
+      }
+    });
+  }
+  function showLibrary() {
+    const categories = ["全部", ...Object.keys(groups)];
+    $("filters").innerHTML = categories.map(name => {
+      const number = name === "全部" ? skills.length : skills.filter(s => s.category === name).length;
+      return '<button type="button" aria-pressed="' + (name === category) + '" data-category="' + esc(name) + '">' + esc(name) + '<span>' + number + '</span></button>';
+    }).join("");
+    const terms = searchText.trim().normalize("NFKC").toLowerCase().split(/\s+/).filter(Boolean);
+    const visible = skills.filter(s => {
+      const haystack = [s.title,englishTitles[s.id],s.category,groups[s.category].en,s.description,s.outputLabel,s.packageName,...s.fields.map(f=>f.label)].join(" ").normalize("NFKC").toLowerCase();
+      return (category === "全部" || s.category === category) && terms.every(t => haystack.includes(t));
+    });
+    $("count").textContent = "显示 " + visible.length + " 项技能";
+    $("cards").classList.toggle("focused", category !== "全部" || terms.length > 0);
+    if (!visible.length) {
+      $("cards").innerHTML = '<div class="no-matches"><h2>没有找到匹配的技能</h2><p>换个关键词，或查看所有分类。</p><button id="reset-search" class="outline" type="button">查看全部技能</button></div>';
+      $("reset-search").addEventListener("click", () => { clearFilters(); $("skill-search").focus(); });
+      return;
+    }
+    $("cards").innerHTML = Object.entries(groups).map(([name, group]) => {
+      const entries = visible.filter(s => s.category === name);
+      if (!entries.length) return "";
+      const rows = entries.map(s =>
+        '<a class="skill-row" data-skill="' + s.id + '" href="#tool/' + s.id + '" aria-label="打开' + esc(s.title) + '">' +
+        '<span class="skill-titlebar"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>' +
+        '<span class="skill-en" lang="en">' + esc(englishTitles[s.id]) + '</span></span><h3>' + esc(s.title) + '</h3><p>' + esc(s.description) + '</p>' +
+        '<span class="row-output">产出 · ' + esc(s.outputLabel) + '</span></a>'
+      ).join("");
+      return '<section class="skill-group" id="collection-' + group.slug + '" tabindex="-1" aria-labelledby="heading-' + group.slug +
+        '" style="--group-color:' + group.color + ';--group-tint:' + group.tint + '"><header><div><span class="section-en" lang="en">' +
+        group.en + '</span><h2 id="heading-' + group.slug + '">' + esc(name) + '</h2></div><span class="section-count" lang="en">' +
+        entries.length + (entries.length === 1 ? ' skill' : ' skills') + '</span></header><div class="group-rows">' + rows + '</div></section>';
+    }).join("");
+  }
+  $("skill-search").addEventListener("input", event => { searchText = event.target.value; showLibrary(); });
+  $("filters").addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (button) { category = button.dataset.category; showLibrary(); $("filters").querySelector('[aria-pressed="true"]').focus({preventScroll:true}); }
+  });
+  $("cards").addEventListener("click", event => {
+    const row = event.target.closest("a[data-skill]");
+    if (row && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      libraryReturn = { id:row.dataset.skill, scroll:window.scrollY };
+    }
+  });
+  document.querySelector('.brand[href="#home"]')?.addEventListener("click", () => { libraryReturn = null; });
+  $("hero-demo").addEventListener("click", () => { libraryReturn = null; demoPending = true; location.hash = "tool/topic"; });
+  const crumb = title => '<div class="breadcrumb"><a href="#library">技能库</a><span aria-hidden="true">/</span><span>' + esc(title) + '</span></div>';
+  function inputMarkup(field, value) {
+    const attr = ' required name="' + esc(field.key) + '" id="input-' + esc(field.key) + '" placeholder="' + esc(field.placeholder) + '"';
+    const max = field.maxLength ? ' maxlength="' + field.maxLength + '"' : "";
+    let control;
+    if (field.kind === "textarea") control = '<textarea' + attr + max + '>' + esc(value) + '</textarea>';
+    else if (field.kind === "number") control = '<input type="number"' + attr + ' min="' + field.min + '" max="' + field.max + '" step="' + field.step + '" value="' + esc(value) + '">';
+    else control = '<input type="text"' + attr + max + ' value="' + esc(value) + '">';
+    return '<label class="field">' + esc(field.label) + control + '</label>';
+  }
+  function useExample(skill, andRun) {
+    const state = stateFor(skill.id);
+    state.inputs = { ...skill.sample }; state.sample = true;
+    if (andRun) state.result = { mode:"课堂规则", inputs:{...state.inputs}, parts:runLocal(skill.id, state.inputs), sample:true };
+    showTool(skill);
+    if (!andRun) toast("已填入虚构课堂案例");
+  }
+  function showTool(skill) {
+    const header = crumb(skill.category) +
+      '<div class="work-head">' + tile(skill) + '<div><h1>' + esc(skill.title) + '</h1><p>' + esc(skill.description) + '</p></div></div>';
+    if (skill.packageName) {
+      showVideoProduction(skill, header);
+      return;
+    }
+    const state = stateFor(skill.id);
+    $("tool-view").innerHTML = header +
+      '<div class="work-grid"><form id="work-form" class="panel" novalidate><div class="panel-title"><h2>输入材料</h2><button id="fill-example" class="text-button" type="button">填入课堂案例</button></div>' +
+      '<p id="sample-hint" class="sample-hint"' + (state.sample ? "" : " hidden") + '>已填入虚构课堂案例，可以换成你的材料。</p>' +
+      skill.fields.map(f => inputMarkup(f, state.inputs[f.key])).join("") +
+      '<p id="field-error" class="error-note" role="alert"></p><div class="work-actions"><button class="primary" type="submit"><span class="play-icon" aria-hidden="true"></span>运行课堂练习</button><button id="copy-task" class="outline" type="button">复制给 WorkBuddy</button></div>' +
+      '<p class="cost-note">网页练习不消耗 AI 额度。交给 WorkBuddy 运行时，使用你自己的 WorkBuddy 积分。</p>' +
+      '<label id="buddy-copy-fallback" class="field" hidden>手动复制任务单<textarea id="buddy-task-text" rows="6" readonly></textarea></label><div id="ai-controls"></div></form>' +
+      '<section class="panel result-panel" aria-label="运行结果"><div class="panel-title"><h2>' + esc(skill.outputLabel) + '</h2><span class="result-mode" id="result-mode"></span></div><div id="result-body" aria-live="polite"></div></section></div>';
+    drawIcons($("tool-view")); updateAIControls(); showResult(skill);
+    $("work-form").addEventListener("input", event => {
+      if (!event.target.name) return;
+      state.inputs[event.target.name] = event.target.value; state.sample = false; $("sample-hint").hidden = true;
+      $("buddy-copy-fallback").hidden = true;
+      event.target.removeAttribute("aria-invalid"); $("field-error").textContent = ""; showResult(skill);
+    });
+    $("work-form").addEventListener("submit", event => {
+      event.preventDefault(); const result = validated(skill); if (!result) return;
+      state.result = {mode:"课堂规则", parts:result, inputs:{...state.inputs}, sample:state.sample};
+      showResult(skill); revealResult();
+    });
+    $("fill-example").addEventListener("click", () => useExample(skill, false));
+    $("copy-task").addEventListener("click", async () => {
+      if (!validated(skill)) return;
+      const material = skill.fields.map(f => f.label + "\n" + state.inputs[f.key]).join("\n\n");
+      const task = [
+        "请使用「" + skill.title + "」处理我的材料，在对话中给出「" + skill.outputLabel + "」。如果缺少影响结果的材料，请先问我。",
+        "技能规则\n" + skill.instruction,
+        "我的材料\n" + material
+      ].join("\n\n");
+      const copied = await copyText(task, "已复制任务单，请粘贴到自己的 WorkBuddy 对话", "请手动复制任务单。");
+      if (current?.id !== skill.id) return;
+      $("buddy-copy-fallback").hidden = copied;
+      if (!copied) {
+        const field = $("buddy-task-text");
+        field.value = task;
+        field.focus();
+        field.select();
+      }
+    });
+  }
+  function showVideoProduction(skill, header) {
+    const downloadsRoot = location.protocol === "file:"
+      ? "https://kimuxuezhang.github.io/studio/downloads/"
+      : "./downloads/";
+    $("tool-view").innerHTML = header +
+      '<div class="work-grid video-guide"><section class="panel"><h2>准备两份文件</h2><ul>' +
+      skill.materials.map(material => '<li>' + esc(material) + '</li>').join("") +
+      '</ul><p>有图解、数据截图或目标发布平台，也可以一起告诉 Agent。</p>' +
+      '<h3>本机环境</h3><p>需要 Python 3.10 或更新版本，以及带 libass 的 FFmpeg（含 ffprobe）。第一次跑可以让 Agent 先检查。</p>' +
+      '<h3>拿到的文件</h3><p>' + esc(skill.outputLabel) + '。默认画幅为 1080 × 1920。</p></section>' +
+      '<section class="panel"><h2>用自己的口播试一条</h2><ol>' +
+      '<li>下载技能包并解压。</li>' +
+      '<li>在能访问本地文件和终端的 WorkBuddy 或 Codex 中，打开解压后的技能文件夹，并提供 MP4 和 SRT 的路径。</li>' +
+      '<li>复制下面的指令发给 Agent，先看样片，再让它渲染整条。</li></ol>' +
+      '<div class="work-actions"><a class="primary" href="' + esc(downloadsRoot + skill.packageName) + '" download="' +
+      esc(skill.packageName) + '">下载技能包</a><button id="copy-video-prompt" class="outline" type="button">复制开工指令</button></div>' +
+      '<label class="field">开工指令<textarea id="video-prompt" rows="6" readonly>' + esc(skill.instruction) + '</textarea></label></section></div>';
+    drawIcons($("tool-view"));
+    $("copy-video-prompt").addEventListener("click", async () => {
+      const field = $("video-prompt");
+      const copied = await copyText(field.value, "已复制开工指令", "请选择并手动复制开工指令。");
+      if (!copied && field.isConnected) {
+        field.focus();
+        field.select();
+      }
+    });
+  }
+  function validated(skill) {
+    const state = stateFor(skill.id);
+    const form = $("work-form");
+    state.inputs = Object.fromEntries(new FormData(form));
+    for (const field of form.querySelectorAll("[aria-invalid]")) field.removeAttribute("aria-invalid");
+    try { const parts = runLocal(skill.id, state.inputs); $("field-error").textContent = ""; return parts; }
+    catch (error) {
+      $("field-error").textContent = error.message;
+      const field = form.elements.namedItem(error.field);
+      if (field) { field.setAttribute("aria-invalid","true"); field.focus(); }
+      return null;
+    }
+  }
+  function revealResult() {
+    if (matchMedia("(max-width:760px)").matches) $("result-body").closest("section").scrollIntoView({block:"start"});
+  }
+  function updateAIControls() {
+    const target = $("ai-controls"); if (!target || !current) return;
+    if (!aiAvailable) { target.innerHTML = ""; return; }
+    const native = installed.includes(current.id);
+    target.innerHTML = '<div class="mode-help"><strong>本机 AI</strong>' + (native ? '<p>' + esc(installedNotes[current.id] || "按本机已安装的方法，进一步分析你填写的材料。") + '</p>' : '') + '<p>运行时会把本次材料发给模型，使用这台电脑登录账号的 Codex 额度。</p><button type="button" class="outline" id="run-model"' + (aiJob ? " disabled" : "") + '>' +
+      (native ? "运行已安装技能" : "用 AI 分析") + '</button></div>';
+    $("run-model").addEventListener("click", () => runAI(current, native));
+  }
+  async function runAI(skill, useInstalled) {
+    if (aiJob || !validated(skill)) return;
+    const state = stateFor(skill.id), inputs = {...state.inputs}, sample = state.sample;
+    aiJob = skill.id; updateAIControls(); showResult(skill); revealResult();
+    try {
+      const response = await fetch("/api/run", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({skillId:skill.id,inputs,engine:useInstalled ? "installed" : "classroom"})});
+      const data = await response.json();
+      if (!response.ok || !data.text) throw new Error(data.error || "本次 AI 运行未返回结果，请再试一次。");
+      state.result = {mode:useInstalled ? "本机已安装技能" : "本机 AI", text:data.text, inputs, sample};
+      toast("已完成「" + skill.title + "」");
+    } catch (error) {
+      const message = error instanceof TypeError ? "连接中断，请检查本机服务。" : error.message;
+      if (current?.id === skill.id) $("field-error").textContent = message;
+      else toast(message);
+    } finally {
+      aiJob = null; updateAIControls(); if (current) showResult(current);
+    }
+  }
+  function aiMarkup(text) {
+    const inline = s => esc(s).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+    return '<div class="ai-text">' + text.split(/\r?\n/).map(line => {
+      const title = line.match(/^#{1,6}\s+(.+)$/);
+      return title ? '<h3>' + inline(title[1]) + '</h3>' : inline(line);
+    }).join("\n") + '</div>';
+  }
+  function resultText(result) {
+    return result.text || result.parts.map(part => part.title + "\n" + part.body).join("\n\n");
+  }
+  function showResult(skill) {
+    const state = stateFor(skill.id), result = state.result;
+    if (aiJob === skill.id) {
+      $("result-mode").textContent = "本机 AI";
+      $("result-body").innerHTML = '<div class="empty-result"><h3>正在分析材料…</h3><div class="loading-bar" aria-hidden="true"></div><p>模型完成后，结果会显示在这里。</p></div>'; return;
+    }
+    if (!result) {
+      $("result-mode").textContent = "";
+      $("result-body").innerHTML = '<div class="empty-result"><h3>等待运行</h3><p>填入自己的材料，或载入课堂案例。运行后，生成的' + esc(skill.outputLabel) + '会显示在这里。</p></div>'; return;
+    }
+    $("result-mode").textContent = result.mode + (result.sample ? " · 虚构案例" : "");
+    const changed = skill.fields.some(f => String(result.inputs[f.key] ?? "") !== String(state.inputs[f.key] ?? ""));
+    const body = result.text ? aiMarkup(result.text) : result.parts.map(part =>
+      '<div class="result-item"><h3>' + esc(part.title) + '</h3><p>' + esc(part.body) + '</p></div>'
+    ).join("");
+    $("result-body").innerHTML = (changed ? '<p class="notice">材料已修改。以下是上次的结果，重新运行即可更新。</p>' : '') + body +
+      '<div class="result-tools"><button id="copy-result" class="outline">复制结果</button><button id="save-result" class="outline">' + (result.saved ? "已保存到练习记录" : "保存记录") + '</button></div>';
+    $("copy-result").addEventListener("click", () => copyText(resultText(result),"已复制运行结果"));
+    $("save-result").addEventListener("click", () => {
+      if (result.saved) { location.hash = "records"; return; }
+      const list = records();
+      list.unshift({id:Date.now().toString(36) + Math.random().toString(36).slice(2,8), skill:skill.id, when:Date.now(), mode:result.mode, inputs:result.inputs, output:resultText(result), sample:result.sample});
+      try { localStorage.setItem(recordKey, JSON.stringify(list)); result.saved = true; showResult(skill); toast("已保存到此浏览器的练习记录"); }
+      catch { toast("浏览器存储不可用，可用「复制结果」保存。"); }
+    });
+  }
+  async function copyText(text, success, unavailable = "当前浏览器未允许复制，可选择结果文字复制。") {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error();
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const t = document.createElement("textarea"); t.value = text; t.style.cssText="position:fixed;left:-9999px"; document.body.append(t);
+      t.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); }
+      catch { /* Clipboard access may be unavailable in embedded browsers. */ }
+      finally { t.remove(); }
+      if (!copied) { toast(unavailable); return false; }
+    }
+    toast(success);
+    return true;
+  }
+  function records() {
+    try { const list = JSON.parse(localStorage.getItem(recordKey) || "[]"); return Array.isArray(list) ? list.filter(r => typeof r?.output === "string" && skills.some(s => s.id === r.skill)) : []; }
+    catch { return []; }
+  }
+  function showRecords() {
+    const list = records(), container = $("records-view");
+    container.innerHTML = '<div class="records-head"><h1>练习记录</h1><p>你主动保存的材料和结果，仅存于当前浏览器。</p></div>' +
+      (list.length ? '<div class="record-list">' + list.map(r => {
+        const skill = skills.find(s => s.id === r.skill);
+        const date = new Date(r.when).toLocaleString("zh-CN",{hour12:false});
+        return '<article class="panel"><div class="record-row"><div><h3>' + esc(skill.title) + '</h3><p>' + esc(date) + ' · ' + esc(r.mode) + (r.sample ? " · 课堂案例" : "") + '</p></div><button class="outline" data-reuse="' + esc(r.id) + '">再次练习</button></div><details class="record-detail"><summary>查看材料与结果</summary><h4>当时的材料</h4><pre>' +
+          esc(skill.fields.map(f => f.label + "\n" + (r.inputs?.[f.key] || "")).join("\n\n")) + '</pre><h4>运行结果</h4><pre>' + esc(r.output) + '</pre></details></article>';
+      }).join("") + '</div>' : '<div class="panel record-empty"><h2>还没有保存的练习</h2><p>运行一次技能，点结果下方的「保存记录」，就能在这里找回来。</p><a href="#library" class="primary">去技能库</a></div>');
+    container.querySelectorAll("[data-reuse]").forEach(button => button.addEventListener("click", () => {
+      const r = list.find(item => item.id === button.dataset.reuse);
+      const state = stateFor(r.skill);
+      state.inputs = {...r.inputs}; state.sample = !!r.sample; state.result = null; location.hash = "tool/" + r.skill;
+    }));
+  }
+  let hasPlayedIntro = false;
+  function playIntroOnce() {
+    if (hasPlayedIntro) return;
+    hasPlayedIntro = true;
+    if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    const intro = document.querySelector(".library-intro");
+    intro.classList.add("intro-entering");
+    const title = intro.querySelector(".title-text");
+    Promise.allSettled(title.getAnimations().map(animation => animation.finished))
+      .then(() => intro.classList.remove("intro-entering"));
+  }
+  function route() {
+    const hash = location.hash.slice(1);
+    const previous = current;
+    current = hash.startsWith("tool/") ? skills.find(s => "tool/" + s.id === hash) : null;
+    const historyView = hash === "records";
+    $("home-view").hidden = !!current || historyView; $("tool-view").hidden = !current; $("records-view").hidden = !historyView;
+    $("nav-library").classList.toggle("active",!historyView); $("nav-records").classList.toggle("active",historyView);
+    $("nav-library").setAttribute("aria-current", historyView ? "false" : "page"); $("nav-records").setAttribute("aria-current",historyView ? "page" : "false");
+    document.title = (current?.title || (historyView ? "练习记录" : "技能工作台")) + " · Kimu学长";
+    const demo = Boolean(current && demoPending);
+    if (demo) { demoPending = false; useExample(current,true); }
+    else if (current) showTool(current);
+    else if (historyView) showRecords();
+    else { showLibrary(); playIntroOnce(); }
+    if (demo && matchMedia("(max-width:760px)").matches) requestAnimationFrame(revealResult);
+    else if (!current && !historyView && previous && previous.id === libraryReturn?.id && hash !== "main") {
+      const place = libraryReturn;
+      libraryReturn = null;
+      requestAnimationFrame(() => {
+        $("cards").querySelector('[data-skill="' + place.id + '"]')?.focus({preventScroll:true});
+        window.scrollTo({top:place.scroll,behavior:"instant"});
+      });
+    }
+    else if (hash === "library") requestAnimationFrame(() => $("library").scrollIntoView({block:"start"}));
+    else if (hash === "main") $("main").scrollIntoView();
+    else window.scrollTo(0,0);
+  }
+  function openGuide(){ if (!$("guide").open) $("guide").showModal(); }
+  $("open-guide").addEventListener("click",openGuide); $("footer-guide").addEventListener("click",openGuide);
+  $("guide").querySelector(".close").addEventListener("click",() => $("guide").close());
+  $("guide").addEventListener("click", event => {
+    if(event.target === $("guide")) { const rect = $("guide").getBoundingClientRect(); if(event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) $("guide").close(); }
+  });
+  showIndex();
+  window.addEventListener("hashchange",route); route();
+  const singleFile = !document.querySelector('script[src$="app.js"]');
+  const rules = $("agent-text");
+  $("agent-copy").addEventListener("click", async () => {
+    if (await copyText(rules.textContent, "已复制全部技能，粘贴到 AI 对话后补上你的需求", "请长按复制选中的正文，或下载 TXT")) return;
+    $("agent-view").open = true;
+    rules.scrollIntoView({block:"center"});
+    const range = document.createRange();
+    range.selectNodeContents(rules);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  });
+  if (singleFile) {
+    $("agent-save").href = URL.createObjectURL(new Blob([rules.textContent], {type:"text/plain;charset=utf-8"}));
+    $("guide-share").textContent = "这份 HTML 就是完整练习页。把文件发给同学，用电脑浏览器打开即可离线练习。每个人的练习记录保存在自己的浏览器里。";
+  }
+  if (!singleFile && location.origin === "http://127.0.0.1:46327") {
+    $("guide-start").hidden = false;
+    fetch("/api/status").then(r => r.json()).then(status => {
+      aiAvailable = status.app === "kimu-skill-studio" && status.available;
+      installed = Array.isArray(status.installed) ? status.installed : [];
+      if (aiAvailable) {
+        const buttons = installed.length ? "有已安装方法的技能点「运行已安装技能」，其余点「用 AI 分析」。" : "点「用 AI 分析」。";
+        $("guide-ai").textContent = "在输入材料下方的「本机 AI」里，" + buttons + "材料会发送给模型，使用这台电脑已登录账号的 Codex 额度。";
+        $("guide-ai").hidden = false;
+        updateAIControls();
+      } else if (status.message) {
+        $("guide-ai").textContent = status.message;
+        $("guide-ai").hidden = false;
+      }
+    }).catch(() => {});
+  }
+})();
+
+</script>
+</body>
+</html>
