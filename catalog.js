@@ -1,12 +1,22 @@
 /* Classroom exercises are self-contained and can run with the network disconnected. */
 (function (root, factory) {
-  const modules = root ? [root.KimuContentTools, root.KimuCreatorTools, root.KimuStudioTools]
-    : [require("./content-tools.js"), require("./creator-tools.js"), require("./studio-tools.js")];
+  const modules = root ? [root.KimuContentTools, root.KimuCreatorTools, root.KimuStudioTools,
+    root.KimuReasoningTools, root.KimuViewpointTools, root.KimuEvidenceTools]
+    : [require("./content-tools.js"), require("./creator-tools.js"), require("./studio-tools.js"),
+      require("./reasoning-tools.js"), require("./viewpoint-tools.js"), require("./evidence-tools.js")];
   const catalog = factory(modules);
   if (root) root.KimuCatalog = catalog;
   if (typeof module !== "undefined" && module.exports) module.exports = catalog;
 })(typeof window === "undefined" ? null : window, function (modules) {
   "use strict";
+
+  const groups = {
+    "内容创作": {en:"Content Creation", slug:"content-creation", icon:"opening", color:"#efb861", tint:"#2c261c"},
+    "课堂教学": {en:"Teaching Practice", slug:"teaching-practice", icon:"script", color:"#65d3be", tint:"#142d2a"},
+    "工作室经营": {en:"Studio Operations", slug:"studio-operations", icon:"offer", color:"#a8bde3", tint:"#1f2839"},
+    "数据复盘": {en:"Performance Review", slug:"performance-review", icon:"review", color:"#d9a6b4", tint:"#30252d"},
+    "学习与决策": {en:"Learning & Decisions", slug:"learning-decisions", icon:"topic", color:"#c5aff6", tint:"#28233b"}
+  };
 
   const field = (key, label, placeholder, maxLength = 180) => ({
     key, label, placeholder, kind: "text", maxLength
@@ -24,9 +34,9 @@
       description: "把横屏口播做成竖屏短视频。上半屏保留原声和人物，下半屏按讲解配图解、截图或动效。",
       outputLabel: "竖屏审片 MP4、SRT 和 ASS 字幕",
       fields: [],
-      packageName: "kimu-video-production.zip",
+      packageName: "kimu-video-production.zip", kimuName: "kimu-video-production",
       materials: ["带原声的横屏口播 MP4", "和原片时间轴一致的 SRT 字幕"],
-      instruction: "请用 kimu-video-production 技能处理我提供的横屏口播 MP4 和同版 SRT。读取技能目录中的 SKILL.md，检查本机渲染环境，先做一段 1080×1920 的上下分屏样片。上半屏保留人物、原声和字幕，下半屏按口播内容安排图解或我提供的截图。等我确认样片后，再输出整条审片 MP4 和同一时间轴的 SRT、ASS 字幕。"
+      instruction: "请用 kimu-video-production 技能处理我提供的横屏口播 MP4 和同版 SRT。读取单独技能的 SKILL.md 或一人工作室包内的 references/kimu-video-production/method.md，检查本机渲染环境，先做一段 1080×1920 的上下分屏样片。上半屏保留人物、原声和字幕，下半屏按口播内容安排图解或我提供的截图。等我确认样片后，再输出整条审片 MP4 和同一时间轴的 SRT、ASS 字幕。"
     },
     {
       id: "topic", title: "选题切口", category: "内容创作",
@@ -285,7 +295,8 @@
   }
 
   const runners = { topic, opening, script, offer, capacity, review };
-  for (const extra of modules) {
+  // A cached copy of the earlier home page only loads the original three scripts.
+  for (const extra of modules.filter(Boolean)) {
     for (const skill of extra.skills) {
       skills.push(skill);
       runners[skill.id] = values => extra.run(skill.id, values);
@@ -297,5 +308,5 @@
     return runners[skillId](parseInputs(skill, inputs || {}));
   }
 
-  return { skills, runLocal };
+  return { skills, runLocal, groups };
 });
