@@ -426,7 +426,7 @@ dialog h2 { margin: 10px 0 18px; font-size: 27px; }
 .buddy-intro { max-width: 42em; color: var(--muted); font-size: 17px; }
 .buddy-prompt { margin: 30px 0 50px; padding: clamp(19px, 4vw, 28px); border: 1px solid var(--accent-border); border-radius: 10px; background: var(--surface); }
 .buddy-prompt h2 { margin-bottom: 10px; font-size: clamp(20px, 4vw, 25px); }
-.buddy-prompt blockquote { margin: 0 0 14px; padding: 10px 0 10px 16px; border-inline-start: 3px solid var(--accent); }
+.buddy-prompt blockquote { overflow-wrap: anywhere; margin: 0 0 14px; padding: 10px 0 10px 16px; border-inline-start: 3px solid var(--accent); }
 .buddy-prompt p, .buddy-skill p { color: var(--muted); }
 .buddy-skill-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); align-items: start; gap: 14px; margin-block: 14px 34px; }
 .buddy-skill { padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
