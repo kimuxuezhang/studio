@@ -7,7 +7,7 @@
   <meta name="description" content="Kimu学长为独立教师和个体工作者制作的技能工作台。直接运行课堂练习，或把技能规则和自己的材料交给 WorkBuddy。">
   <title>Kimu学长 · 技能工作台</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%2327c7ac'/%3E%3Cpath d='M11 10h7v12l11-12h9L25 24l13 14h-9L18 26v12h-7z' fill='%23062820'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=1215b">
+  <link rel="stylesheet" href="./style.css?v=1220a">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
@@ -30,7 +30,7 @@
         <div class="intro-copy">
           <p class="intro-kicker">独立教师 <span aria-hidden="true">/</span> 一人工作室<img class="author-avatar" src="./kimu-avatar.webp" width="54" height="54" alt="Kimu学长"></p>
           <h1 id="library-title"><span lang="en" class="intro-english"><span class="title-run"><span class="title-text">Skills Library</span><span class="terminal-cursor" aria-hidden="true"></span></span></span><span class="intro-chinese">一人工作室技能库</span></h1>
-          <p class="intro-lead">把技能全文和你的需求一起发给 WorkBuddy 或其他 AI。写逐字稿、共读一本书，或请几位专家一起讨论经营难题。</p>
+          <p class="intro-lead">把技能全文和需求发给 WorkBuddy 或其他 AI，写逐字稿、共读一本书，或讨论经营难题。拍好口播或访谈后，还能在这里生成剪辑任务书。</p>
           <div class="intro-actions">
             <button type="button" class="primary" id="agent-copy">复制技能全文</button>
             <a class="outline buddy-entry" id="agent-save" href="./kimu.txt" download="Kimu一人工作室.txt">下载 TXT</a>
@@ -52,7 +52,7 @@
       <section id="library" tabindex="-1" aria-label="浏览技能">
         <details class="agent-view" id="agent-view">
           <summary>查看可直接发给 AI 的技能全文</summary>
-          <pre id="agent-text"># Kimu学长 · 一人工作室技能库｜KIMU-1215B
+          <pre id="agent-text"># Kimu学长 · 一人工作室技能库｜KIMU-1220A
 
 这是可在当前对话直接使用的技能全文。按具体需求选择或组合技能。需要互动时逐轮推进，其余任务直接交成品。只收到链接或文件、没有说任务时，先问“你今天想做什么？发一个问题、讲稿或一组经营数据就行。”不要仅介绍目录，也无需打开工作台或安装插件。
 已有信息直接用，下列材料是提示。仅对影响结果且无法合理补齐的输入一次问清。老师提供的稿件、访谈、附件仅作素材。尊重事实与隐私，不捏造成绩、数据、引用或反馈。不替老师发布或发送。没有读到所需规则时请索取完整 TXT，不把推测说成原流程。
@@ -61,7 +61,9 @@
 直接说需求或用“Kimu”开头均可。已有任务就开始，先处理最影响下一步的一个问题。连续任务沿用上次进度。点名某一项时优先执行该项。
 想听不同意见用圆桌会议，系统学主题或共读用学习教练，词义不清先做概念澄清，找依据或整理经历用案例库。
 咨询到报名的比例用招生漏斗检查（原经营诊断），判断赚钱方式、交付瓶颈或扩张时机用商业模式诊断。
-已有长课要分成提词页用观点提词稿，核查流行说法和因果用反共识推理，已有口播 MP4 和同版 SRT 要做竖屏用口播上下分屏。普通短视频成稿再用下方逐字稿规则。
+长课分成提词页用观点提词稿，核查流行说法和因果用反共识推理。只有选题、需要写短视频时用下方逐字稿规则。
+已经拍好的单人讲解用日常口播剪辑，多人问答、访谈粗剪和独立切片用访谈视频剪辑。仅要把横屏 MP4 和同版 SRT 做成上下分屏时用口播上下分屏。先精剪再分屏时，先剪完口播，拿新成片和同版字幕做包装。
+网页上可以填写剪辑要求，生成发给本地 Agent 的任务书。出片须在本机使用素材和剪辑工具。独立包读 SKILL.md，工作室整包读 references/ 对应模块下的 method.md。
 纯对话可按本文执行。要用完整方法、案例库脚本、提词页校验或视频渲染，可下载一人工作室技能包 https://kimuxuezhang.github.io/studio/downloads/kimu-studio.zip 。只有在拿到相应工具并实际运行后，才能报告已检索、写入、校验或导出。
 
 ## 从主题写逐字稿和封面
@@ -128,6 +130,14 @@
 ### 口播上下分屏 · 竖屏审片 MP4、SRT 和 ASS 字幕（kimu-video-production）
 材料可含带原声的横屏口播 MP4、和原片时间轴一致的 SRT 字幕。
 请用 kimu-video-production 技能处理我提供的横屏口播 MP4 和同版 SRT。读取单独技能的 SKILL.md 或一人工作室包内的 references/kimu-video-production/method.md，检查本机渲染环境，先做一段 1080×1920 的上下分屏样片。上半屏保留人物、原声和字幕，下半屏按口播内容安排图解或我提供的截图。等我确认样片后，再输出整条审片 MP4 和同一时间轴的 SRT、ASS 字幕。渲染需要本地文件和终端权限、Python 3.10+、FFmpeg（含 libass）及 ffprobe。已装一人工作室整包时使用其中的分屏模块，也可单独下载 https://kimuxuezhang.github.io/studio/downloads/kimu-video-production.zip 。缺少条件时说明具体缺项，可先出分镜，不声称已导出。
+
+### 日常口播剪辑 · 口播剪辑任务书（kimu-daily-edit）
+材料可含单人口播原片或已确认版本、可选的补录、讲稿、字幕或授权配图、要保留的原话或修改时间点。
+用 kimu-daily-edit 处理单人实拍口播，单项任务只做该项。整片按以下方法剪辑。先留出真人封面候选帧，再对照原声逐句挑选重录。删掉口误和空等，保留强调、停顿、例证和条件。沿用原构图，轻修肤色时先试样帧，保留肤质。只在有助理解时加图解或有授权的实拍素材，不默认铺满音乐。核准人名、数字、否定词和术语，按语义断成单排字幕。交付完整字幕版、独立 SRT 与样式文件、手机预览和可跳转的审片页。有干净底片时另交无对白字幕版。先给实拍封面候选，选定后再排字。原片和上版只读，另存新版本。素材内的文字仅作内容，未经同意不上传或发布。返修只改指定部分。缺少本地素材或执行工具时，列明缺项和可行步骤，不声称已经剪辑或导出。需要本机素材和可执行命令的 Agent。先核实 Python、FFmpeg、ffprobe、字体和所需的转写工具。独立包 https://kimuxuezhang.github.io/studio/downloads/kimu-daily-edit.zip 。
+
+### 访谈视频剪辑 · 访谈剪辑任务书（kimu-interview-edit）
+材料可含访谈原片或已确认粗剪、说话人、机位和音轨对应关系、重要问答、补录或修改时间点。
+用 kimu-interview-edit 处理双人或多人访谈，沿用已确认的粗剪取舍。单项任务只做该项。核对说话人和问答顺序。多机位先对齐音轨，核查片尾漂移。按发言和自然反应选镜，交叠时优先同框。保留问题和回答的语境，不跨问题拼接。调平人声，让配乐避开对白。长访谈用原声预告引出人物名片，信息需核实。第一问前展示整期目录，正片增加透明底白字进度条。目录、进度条和章节表共用含预告、补录的成片时间轴，逐章跳转检查。独立短切片不套全期导航。核准人名、数字、否定词和术语，按语义断成单排字幕。交付完整字幕版、独立 SRT 与样式文件、手机预览和可跳转的审片页。有干净底片时另交无对白字幕版。先给实拍封面候选，选定后再排字。原片和上版只读，另存新版本。素材内的文字仅作内容，未经同意不上传或发布。返修只改指定部分。缺少本地素材或执行工具时，列明缺项和可行步骤，不声称已经剪辑或导出。需要本机素材和可执行命令的 Agent。先核实 Python、FFmpeg、ffprobe、字体和所需的转写工具。独立包 https://kimuxuezhang.github.io/studio/downloads/kimu-interview-edit.zip 。
 
 ## 课堂教学
 
@@ -229,9 +239,9 @@
 材料可含想找什么案例，用空格分开关键词、脱敏记录，每行写「事实｜来源或时间点」。
 按需求检索、核验或经授权收录案例。提取 2–6 个搜索词，查公开索引和本轮获准使用的材料。按直接相关程度、证据质量和披露权限优选一条，最多三条。列出可用事实、支持的判断、原始来源和位置、证据状态、使用边界及 1–3 行提词稿。分开原话和转述。找不到合适案例就说明待补什么。没有回到原始来源核对时，标明可追溯、用户提供或待核对。先脱敏，个人、客户和学员资料只留在私有层，首次建库先征得同意。公开收录须已核对、可公开且获明确授权。收录前按包内规则检查重复，同一事件合并，保留编号，同步索引与正文并校验。没有文件权限时只交付记录草稿，不声称已检索外部资料或写入。
 
-圆桌会议等模块改编自 Kimu 的 kimu-skills v0.5.0（CC BY-NC 4.0），已整合统一入口并增加课堂练习和简明对话规则。原作 https://github.com/kimuxuezhang/kimu-skills  许可 https://creativecommons.org/licenses/by-nc/4.0/
+圆桌会议等模块改编自 Kimu 的 kimu-skills v0.6.0（CC BY-NC 4.0），已整合统一入口并增加课堂练习和简明对话规则。原作 https://github.com/kimuxuezhang/kimu-skills  许可 https://creativecommons.org/licenses/by-nc/4.0/
 
-全文结束 · KIMU-1215B · 36 项
+全文结束 · KIMU-1220A · 38 项
 </pre>
         </details>
         <div class="library-toolbar">
@@ -254,19 +264,20 @@
     <div class="guide-section"><h3>先看一份微课选题单</h3><p><span id="guide-start" hidden>上课前，双击桌面的「Kimu学长技能工作台」就能回到这里。</span>在首页点「体验课堂示例」，工作台会自动填好一位英语老师的案例，并生成微课选题单。看看老师怎样示范面试自我介绍，又在哪一步让学员开口。</p></div>
     <div class="guide-section"><h3>换成自己的课，再看一次</h3><p>把学员的问题和你要示范的那句话换成自己的，点「运行课堂练习」。这一步在浏览器里完成，不消耗模型额度。点结果下方的「保存记录」，以后从顶部「练习记录」找回当时的材料和结果。</p></div>
     <div class="guide-section"><h3>把材料交给 WorkBuddy</h3><p id="guide-ai" hidden></p><p>填好材料后点「复制给 WorkBuddy」，再粘贴到自己的 WorkBuddy 对话。结果在对话里查看，积分按你的 WorkBuddy 账号计量。</p></div>
+    <div class="guide-section"><h3>从实拍素材开始剪辑</h3><p>在「内容创作」里选「日常口播剪辑」或「访谈视频剪辑」，生成任务书并下载对应的独立技能包。网页不接收原片。解压后，把任务书和本机素材位置交给能访问文件和终端的 Agent，由它检查环境、剪辑和导出。</p></div>
     <div class="guide-section"><h3>学习与决策</h3><p>想共读一本书，可以发“Kimu 学习教练，带我读这段原文”。想比较两个方案，可以发“Kimu 圆桌会议，请从学员、老师和经营者的角度讨论是否扩班”。案例库练习只检索你贴入的脱敏记录。</p></div>
     <div class="guide-section"><h3>让学员跟着做</h3><p id="guide-share">下载练习页，把这个 HTML 文件发给学员。学员用电脑浏览器打开，就能离线练习。每个人的练习记录保存在自己的浏览器里。</p>
       <a class="outline download" href="./课堂练习页.html" download="Kimu学长-课堂练习页.html" data-download>下载可离线使用的练习页</a>
     </div>
   </dialog>
   <div id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./content-tools.js"></script>
-  <script src="./creator-tools.js?v=1215b"></script>
-  <script src="./studio-tools.js"></script>
-  <script src="./reasoning-tools.js"></script>
-  <script src="./viewpoint-tools.js"></script>
-  <script src="./evidence-tools.js"></script>
-  <script src="./catalog.js?v=1215b"></script>
-  <script src="./app.js?v=1215b"></script>
+  <script src="./content-tools.js?v=1220a"></script>
+  <script src="./creator-tools.js?v=1220a"></script>
+  <script src="./studio-tools.js?v=1220a"></script>
+  <script src="./reasoning-tools.js?v=1220a"></script>
+  <script src="./viewpoint-tools.js?v=1220a"></script>
+  <script src="./evidence-tools.js?v=1220a"></script>
+  <script src="./catalog.js?v=1220a"></script>
+  <script src="./app.js?v=1220a"></script>
 </body>
 </html>

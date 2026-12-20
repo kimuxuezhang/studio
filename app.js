@@ -17,6 +17,8 @@
   };
   const iconPaths = {
     "video-production": ["M9 4h14a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 16h18m-11-8 6 3-6 3zm-2 13h8m-8 3h5"],
+    "daily-edit": ["M13 9a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm0 14a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 12l15 14M12 20 27 6"],
+    "interview-edit": ["M4 5h16v12h-9l-5 4v-4H4zM9 10h6M23 12h5v11h-3v4l-5-4h-6v-3"],
     topic: ["M15 5H8a3 3 0 0 0-3 3v7m0 4v5a3 3 0 0 0 3 3h6M19 5h5a3 3 0 0 1 3 3v5", "M23 16a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM21 21l7 7"],
     opening: ["M6 9l5 2 13-6v22l-13-6-5 1zM11 11v10m0 0 3 7h4l-3-6m12-9 3-2m-3 7h3"],
     script: ["M5 13v7m5-11v15m5-19v22m5-17v13m5-10v7m5-5v3"],
@@ -29,6 +31,7 @@
     "case-bank":"Case Bank", "business-diagnosis":"Business Model Check", "viewpoint-script":"Prompter Script",
     "counter-consensus-reasoning":"Counter-Consensus",
     "video-production":"Split-Screen Video",
+    "daily-edit":"Solo Video Editing", "interview-edit":"Interview Editing",
     topic:"Topic Finder", opening:"Opening Lines", script:"Script Read-through", audience:"Learner Scenarios",
     interview:"Learner Interviews", title:"Title Comparison", cover:"Cover Copy", voice:"Plain Language",
     resonance:"Audience Connection", value:"Topic Selection", example:"Lesson Examples", outline:"Livestream Outline",
@@ -137,10 +140,13 @@
   $("hero-demo").addEventListener("click", () => { libraryReturn = null; demoPending = true; location.hash = "tool/topic"; });
   const crumb = title => '<div class="breadcrumb"><a href="#library">技能库</a><span aria-hidden="true">/</span><span>' + esc(title) + '</span></div>';
   function inputMarkup(field, value) {
-    const attr = ' required name="' + esc(field.key) + '" id="input-' + esc(field.key) + '" placeholder="' + esc(field.placeholder) + '"';
+    const attr = (field.optional ? "" : " required") + ' name="' + esc(field.key) + '" id="input-' + esc(field.key) + '"' +
+      (field.placeholder ? ' placeholder="' + esc(field.placeholder) + '"' : "");
     const max = field.maxLength ? ' maxlength="' + field.maxLength + '"' : "";
     let control;
-    if (field.kind === "textarea") control = '<textarea' + attr + max + '>' + esc(value) + '</textarea>';
+    if (field.kind === "select") control = '<select' + attr + '>' + field.options.map(option =>
+      '<option' + (value === option ? ' selected' : '') + '>' + esc(option) + '</option>').join('') + '</select>';
+    else if (field.kind === "textarea") control = '<textarea' + attr + max + '>' + esc(value) + '</textarea>';
     else if (field.kind === "number") control = '<input type="number"' + attr + ' min="' + field.min + '" max="' + field.max + '" step="' + field.step + '" value="' + esc(value) + '">';
     else control = '<input type="text"' + attr + max + ' value="' + esc(value) + '">';
     return '<label class="field">' + esc(field.label) + control + '</label>';
@@ -148,6 +154,7 @@
   function useExample(skill, andRun) {
     const state = stateFor(skill.id);
     state.inputs = { ...skill.sample }; state.sample = true;
+    if (skill.editBrief) state.result = null;
     if (andRun) state.result = { mode:"课堂规则", inputs:{...state.inputs}, parts:runLocal(skill.id, state.inputs), sample:true };
     showTool(skill);
     if (!andRun) toast("已填入虚构课堂案例");
@@ -155,34 +162,43 @@
   function showTool(skill) {
     const header = crumb(skill.category) +
       '<div class="work-head">' + tile(skill) + '<div><h1>' + esc(skill.title) + '</h1><p>' + esc(skill.description) + '</p></div></div>';
-    if (skill.packageName) {
+    if (skill.id === "video-production") {
       showVideoProduction(skill, header);
       return;
     }
     const state = stateFor(skill.id);
-    $("tool-view").innerHTML = header +
-      '<div class="work-grid"><form id="work-form" class="panel" novalidate><div class="panel-title"><h2>输入材料</h2><button id="fill-example" class="text-button" type="button">填入课堂案例</button></div>' +
-      '<p id="sample-hint" class="sample-hint"' + (state.sample ? "" : " hidden") + '>已填入虚构课堂案例，可以换成你的材料。</p>' +
-      skill.fields.map(f => inputMarkup(f, state.inputs[f.key])).join("") +
-      '<p id="field-error" class="error-note" role="alert"></p><div class="work-actions"><button class="primary" type="submit"><span class="play-icon" aria-hidden="true"></span>运行课堂练习</button><button id="copy-task" class="outline" type="button">复制给 WorkBuddy</button></div>' +
+    const actions = skill.editBrief
+      ? '<div class="work-actions"><button class="primary" type="submit">生成剪辑任务书</button>' +
+        '<a class="outline" href="' + esc(packageHref(skill.packageName)) + '" download="' + esc(skill.packageName) + '">下载独立技能包</a></div>' +
+        '<p class="cost-note">解压技能包，在能访问本地文件和终端的 WorkBuddy 或 Codex 中打开。粘贴任务书，再指定素材位置。</p>'
+      : '<div class="work-actions"><button class="primary" type="submit"><span class="play-icon" aria-hidden="true"></span>运行课堂练习</button><button id="copy-task" class="outline" type="button">复制给 WorkBuddy</button></div>' +
       '<p class="cost-note">网页练习不消耗 AI 额度。需要进一步分析或对话时，可复制给 WorkBuddy，使用你自己的积分。</p>' +
       (skill.kimuName ? '<p class="cost-note"><a class="method-link" href="' +
-        (location.protocol === "file:" ? "https://kimuxuezhang.github.io/studio/" : "./") + 'downloads/kimu-studio.zip" download>下载含完整方法的技能包</a></p>' : '') +
-      '<label id="buddy-copy-fallback" class="field" hidden>手动复制任务单<textarea id="buddy-task-text" rows="6" readonly></textarea></label><div id="ai-controls"></div></form>' +
+        esc(packageHref("kimu-studio.zip")) + '" download="kimu-studio.zip">下载含完整方法的技能包</a></p>' : '') +
+      '<label id="buddy-copy-fallback" class="field" hidden>手动复制任务单<textarea id="buddy-task-text" rows="6" readonly></textarea></label><div id="ai-controls"></div>';
+    $("tool-view").innerHTML = header +
+      '<div class="work-grid"><form id="work-form" class="panel" novalidate><div class="panel-title"><h2>' +
+      (skill.editBrief ? "剪辑需求" : "输入材料") + '</h2><button id="fill-example" class="text-button" type="button">填入课堂案例</button></div>' +
+      '<p id="sample-hint" class="sample-hint"' + (state.sample ? "" : " hidden") + '>已填入虚构课堂案例，可以换成你的材料。</p>' +
+      (skill.editBrief ? '<p class="cost-note">本页只生成文字任务书，不上传素材或剪出视频。请用代称描述文件，省去真实姓名和私人路径。</p>' : '') +
+      skill.fields.map(f => inputMarkup(f, state.inputs[f.key])).join("") +
+      '<p id="field-error" class="error-note" role="alert"></p>' + actions + '</form>' +
       '<section class="panel result-panel" aria-label="运行结果"><div class="panel-title"><h2>' + esc(skill.outputLabel) + '</h2><span class="result-mode" id="result-mode"></span></div><div id="result-body" aria-live="polite"></div></section></div>';
     drawIcons($("tool-view")); updateAIControls(); showResult(skill);
     $("work-form").addEventListener("input", event => {
       if (!event.target.name) return;
       state.inputs[event.target.name] = event.target.value; state.sample = false; $("sample-hint").hidden = true;
-      $("buddy-copy-fallback").hidden = true;
+      if (skill.editBrief) state.result = null;
+      else $("buddy-copy-fallback").hidden = true;
       event.target.removeAttribute("aria-invalid"); $("field-error").textContent = ""; showResult(skill);
     });
     $("work-form").addEventListener("submit", event => {
       event.preventDefault(); const result = validated(skill); if (!result) return;
-      state.result = {mode:"课堂规则", parts:result, inputs:{...state.inputs}, sample:state.sample};
+      state.result = {mode:skill.editBrief ? "本地生成" : "课堂规则", parts:result, inputs:{...state.inputs}, sample:state.sample};
       showResult(skill); revealResult();
     });
     $("fill-example").addEventListener("click", () => useExample(skill, false));
+    if (skill.editBrief) return;
     $("copy-task").addEventListener("click", async () => {
       if (!validated(skill)) return;
       const material = skill.fields.map(f => f.label + "\n" + state.inputs[f.key]).join("\n\n");
@@ -202,10 +218,12 @@
       }
     });
   }
+  function packageHref(name) {
+    const embedded = $("editing-packages");
+    const data = embedded && JSON.parse(embedded.textContent)[name];
+    return data ? "data:application/zip;base64," + data : "./downloads/" + name;
+  }
   function showVideoProduction(skill, header) {
-    const downloadsRoot = location.protocol === "file:"
-      ? "https://kimuxuezhang.github.io/studio/downloads/"
-      : "./downloads/";
     $("tool-view").innerHTML = header +
       '<div class="work-grid video-guide"><section class="panel"><h2>准备两份文件</h2><ul>' +
       skill.materials.map(material => '<li>' + esc(material) + '</li>').join("") +
@@ -216,7 +234,7 @@
       '<li>下载技能包并解压。</li>' +
       '<li>在能访问本地文件和终端的 WorkBuddy 或 Codex 中，打开解压后的技能文件夹，并提供 MP4 和 SRT 的路径。</li>' +
       '<li>复制下面的指令发给 Agent，先看样片，再让它渲染整条。</li></ol>' +
-      '<div class="work-actions"><a class="primary" href="' + esc(downloadsRoot + skill.packageName) + '" download="' +
+      '<div class="work-actions"><a class="primary" href="' + esc(packageHref(skill.packageName)) + '" download="' +
       esc(skill.packageName) + '">下载技能包</a><button id="copy-video-prompt" class="outline" type="button">复制开工指令</button></div>' +
       '<label class="field">开工指令<textarea id="video-prompt" rows="6" readonly>' + esc(skill.instruction) + '</textarea></label></section></div>';
     drawIcons($("tool-view"));
@@ -268,7 +286,7 @@
       if (current?.id === skill.id) $("field-error").textContent = message;
       else toast(message);
     } finally {
-      aiJob = null; updateAIControls(); if (current) showResult(current);
+      aiJob = null; updateAIControls(); if (current && $("result-body")) showResult(current);
     }
   }
   function aiMarkup(text) {
@@ -289,6 +307,13 @@
     }
     if (!result) {
       $("result-mode").textContent = "";
+      if (skill.editBrief) {
+        $("result-body").innerHTML = '<div class="empty-result video-guide"><h3>先备好这些材料</h3><ul>' +
+          skill.materials.map(material => '<li>' + esc(material) + '</li>').join("") +
+          '</ul><p>选好任务并填入要求，生成的任务书会写明剪辑范围、交付文件和验收方法。也可以先填入课堂案例试一次。</p></div>' +
+          '<div class="result-item"><h3>在本机执行剪辑</h3><p>技能包提供剪辑流程和质检脚本。让 Agent 先检查 Python、FFmpeg、ffprobe，以及所需的转写工具和字体。缺少素材或工具时，只能先做可完成的部分。使用 Agent 的费用按你的账号计量。</p></div>';
+        return;
+      }
       $("result-body").innerHTML = '<div class="empty-result"><h3>等待运行</h3><p>填入自己的材料，或载入课堂案例。运行后，生成的' + esc(skill.outputLabel) + '会显示在这里。</p></div>'; return;
     }
     $("result-mode").textContent = result.mode + (result.sample ? " · 虚构案例" : "");
@@ -296,15 +321,27 @@
     const body = result.text ? aiMarkup(result.text) : result.parts.map(part =>
       '<div class="result-item"><h3>' + esc(part.title) + '</h3><p>' + esc(part.body) + '</p></div>'
     ).join("");
-    $("result-body").innerHTML = (changed ? '<p class="notice">材料已修改。以下是上次的结果，重新运行即可更新。</p>' : '') + body +
-      '<div class="result-tools"><button id="copy-result" class="outline">复制结果</button><button id="save-result" class="outline">' + (result.saved ? "已保存到练习记录" : "保存记录") + '</button></div>';
-    $("copy-result").addEventListener("click", () => copyText(resultText(result),"已复制运行结果"));
+    const tools = '<div class="result-tools"><button id="copy-result" class="' + (skill.editBrief ? "primary" : "outline") + '">' +
+      (skill.editBrief ? "复制剪辑任务书" : "复制结果") + '</button><button id="save-result" class="outline">' +
+      (result.saved ? "已保存到练习记录" : "保存记录") + '</button></div>';
+    $("result-body").innerHTML = skill.editBrief
+      ? tools + '<label id="edit-copy-fallback" class="field" hidden>手动复制任务书<textarea rows="6" readonly></textarea></label>' + body
+      : (changed ? '<p class="notice">材料已修改。以下是上次的结果，重新运行即可更新。</p>' : '') + body + tools;
+    $("copy-result").addEventListener("click", async () => {
+      const text = resultText(result);
+      if (await copyText(text, skill.editBrief ? "已复制任务书，请粘贴给本地 Agent" : "已复制运行结果")) return;
+      const label = $("edit-copy-fallback");
+      if (!label || state.result !== result || current !== skill) return;
+      label.hidden = false;
+      const field = label.querySelector("textarea");
+      field.value = text; field.focus(); field.select();
+    });
     $("save-result").addEventListener("click", () => {
       if (result.saved) { location.hash = "records"; return; }
       const list = records();
       list.unshift({id:Date.now().toString(36) + Math.random().toString(36).slice(2,8), skill:skill.id, when:Date.now(), mode:result.mode, inputs:result.inputs, output:resultText(result), sample:result.sample});
       try { localStorage.setItem(recordKey, JSON.stringify(list)); result.saved = true; showResult(skill); toast("已保存到此浏览器的练习记录"); }
-      catch { toast("浏览器存储不可用，可用「复制结果」保存。"); }
+      catch { toast(skill.editBrief ? "浏览器存储不可用，可复制任务书保存。" : "浏览器存储不可用，可用「复制结果」保存。"); }
     });
   }
   async function copyText(text, success, unavailable = "当前浏览器未允许复制，可选择结果文字复制。") {
