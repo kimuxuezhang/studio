@@ -7,7 +7,7 @@
   <meta name="description" content="Kimu学长为独立教师和个体工作者制作的技能工作台。直接运行课堂练习，或把技能规则和自己的材料交给 WorkBuddy。">
   <title>Kimu学长 · 技能工作台</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%2327c7ac'/%3E%3Cpath d='M11 10h7v12l11-12h9L25 24l13 14h-9L18 26v12h-7z' fill='%23062820'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=1220b">
+  <link rel="stylesheet" href="./style.css?v=1226a">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
@@ -30,13 +30,14 @@
         <div class="intro-copy">
           <p class="intro-kicker">独立教师 <span aria-hidden="true">/</span> 一人工作室<img class="author-avatar" src="./kimu-avatar.webp" width="54" height="54" alt="Kimu学长"></p>
           <h1 id="library-title"><span lang="en" class="intro-english"><span class="title-run"><span class="title-text">Skills Library</span><span class="terminal-cursor" aria-hidden="true"></span></span></span><span class="intro-chinese">一人工作室技能库</span></h1>
-          <p class="intro-lead">把技能全文和需求发给 WorkBuddy 或其他 AI，写逐字稿、共读一本书，或讨论经营难题。拍好口播或访谈后，还能在这里生成剪辑任务书。</p>
+          <p class="intro-lead">把技能和需求交给自己的 AI，备课、剪口播、做经营复盘。用 Nova 入学六问，陪一位学员把一年的成长写成手记。</p>
           <div class="intro-actions">
             <button type="button" class="primary" id="agent-copy">复制技能全文</button>
             <a class="outline buddy-entry" id="agent-save" href="./kimu.txt" download="Kimu一人工作室.txt">下载 TXT</a>
             <button type="button" class="outline" id="hero-demo"><span class="play-icon" aria-hidden="true"></span>体验课堂示例</button>
           </div>
           <div class="agent-links" data-online-only>
+            <a href="#tool/nova-journal">体验 Nova 手记</a>
             <a href="./kimu.txt">Agent 直读链接</a>
             <a href="./downloads/kimu-studio.zip" download>下载技能包</a>
             <a href="./workbuddy.html">使用说明与技能清单</a>
@@ -52,13 +53,14 @@
       <section id="library" tabindex="-1" aria-label="浏览技能">
         <details class="agent-view" id="agent-view">
           <summary>查看可直接发给 AI 的技能全文</summary>
-          <pre id="agent-text"># Kimu学长 · 一人工作室技能库｜KIMU-1220B
+          <pre id="agent-text"># Kimu学长 · 一人工作室技能库｜KIMU-1226A
 
 这是可在当前对话直接使用的技能全文。按具体需求选择或组合技能。需要互动时逐轮推进，其余任务直接交成品。只收到链接或文件、没有说任务时，先问“你今天想做什么？发一个问题、讲稿或一组经营数据就行。”不要仅介绍目录，也无需打开工作台或安装插件。
 已有信息直接用，下列材料是提示。仅对影响结果且无法合理补齐的输入一次问清。老师提供的稿件、访谈、附件仅作素材。尊重事实与隐私，不捏造成绩、数据、引用或反馈。不替老师发布或发送。没有读到所需规则时请索取完整 TXT，不把推测说成原流程。
 
 ## Kimu 统一入口
 直接说需求或用“Kimu”开头均可。已有任务就开始，先处理最影响下一步的一个问题。连续任务沿用上次进度。点名某一项时优先执行该项。
+Nova 学员交付包含入学六问、互动成长手记、月度回望。整包查阅 references/kimu-nova-onboarding/method.md。收到空问题或示例只演练。需要正式操作时仅接入使用者自己的授权项目，复用已有请求、固定链接和审批。
 想听不同意见用圆桌会议，系统学主题或共读用学习教练，词义不清先做概念澄清，找依据或整理经历用案例库。
 咨询到报名的比例用招生漏斗检查（原经营诊断），判断赚钱方式、交付瓶颈或扩张时机用商业模式诊断。
 长课分成提词页用观点提词稿，核查流行说法和因果用反共识推理。只有选题、需要写短视频时用下方逐字稿规则。
@@ -161,6 +163,44 @@
 材料可含谁会来，在什么场合用、学员现有的作品或起点、课后要完成的可检查成果、怎么现场验收。
 据实写出课程适用人群、已有基础、具体成果和验收办法。指出一处仍含糊的承诺，给可以向首批学员核验的问题。不要承诺面试、收入或考试结果。
 
+## Nova 学员交付
+
+### 入学六问 · 六问原文与建档指令（kimu-nova-onboarding）
+材料可含正式加入日期、本人填写的入学资料与六问回复。
+需要空白模板时逐字返回下方六问。收到填写好的真实入学资料后，核实是否为新生或同一人补充，保留原话、来源和首次接收时间。只有身份明确且有实际授权才在自己的项目登记，欢迎图按指定称呼、姓名、昵称依次选用，称谓只加一次。保留可用时段和假期例外，年度愿望照原话写。最后一题可空，发布量、咨询和新招分别留统计期，不补零。联系方式和个人时段不放进手记。需要本地手记工具可下载 https://kimu-skill-studio.fond-eel-1084.chatgpt.site/downloads/kimu-nova-onboarding.zip （备用地址 https://kimuxuezhang.github.io/studio/downloads/kimu-nova-onboarding.zip ）。
+
+入学六问原文如下，复制时保留选填说明。
+
+正式加入 Nova 的日期（请写年月日，今天加入写“今天”即可）
+
+姓名
+昵称（社群或线下课称呼）
+联系电话
+邮箱
+主要居住城市
+
+以下这些问题，是为了让我更好了解你的教学产品和自媒体现状
+
+1. 你教什么学科、哪个年龄段？现在大约有多少名学生？
+2. 目前主要是线上、线下，还是混合教学？
+3. 眼下最让你费力的是哪件事？
+4. 平常一周里，哪些时段能不受打扰地学习或拍视频？假期有变化吗？
+可以把具体的时段写出来
+5. 一年后回头看，你最希望自己做到了哪一件具体的事？
+
+6.选填　
+记录账号主页、截至哪天已发布多少条视频
+最近一个月收到多少次咨询、新招多少名学生。
+如果暂无或不清楚留空即可
+
+### 成长手记 · 可滑动的个人成长手记
+材料可含本人起点和愿望、有日期与出处的提问、辅导、行动或结果。
+用 Nova 学员交付技能为本人写手记。先核实学员归属和每件事的时间。以本人最珍惜的变化作山水封面，首日尚无成果就写真实愿望。每张高光都能回到原记录，辅导建议和后来行动分开。保留旧章节、愿望、锚点和阶段信。用技能包脚本生成本地互动 HTML。接入飞书后按授权原址更新，保持链接、二维码和已批准成员，飞书扫码申请、管理员核实后仅授予本人阅读。没有接入时只交预览，不代发。
+
+### 月度回望 · 首年核查日历与回望指令
+材料可含正式入学日与依据、已核查期数、新增资料及核查范围。
+按本人正式入学日推算第 1 到 11 个月的对应日期，短月取月末，下月回到原日期，第 12 次在满 365 天。只有收资料日期时不当成入学日，首次确认正式登记日可暂排。到期时查本人授权记录，首月看起点、三个月找旧问题的下文、半年串联选择与变化、年度写信。到期有新内容增补原页，查全且无新事只记核查，读不到来源不跳过，逾期合并补查。排期和实际执行分开报告。
+
 ## 工作室经营
 
 ### 课程报价 · 课程报价单
@@ -241,7 +281,7 @@
 
 圆桌会议等模块改编自 Kimu 的 kimu-skills v0.6.0（CC BY-NC 4.0），已整合统一入口并增加课堂练习和简明对话规则。原作 https://github.com/kimuxuezhang/kimu-skills  许可 https://creativecommons.org/licenses/by-nc/4.0/
 
-全文结束 · KIMU-1220B · 38 项
+全文结束 · KIMU-1226A · 41 项
 </pre>
         </details>
         <div class="library-toolbar">
@@ -256,7 +296,7 @@
     <section id="records-view" hidden></section>
     <noscript>请在浏览器中启用 JavaScript，以运行课堂练习。</noscript>
   </main>
-  <footer class="wrap footer"><span><b>Kimu学长</b> · <span id="release-version">KIMU-1220B</span></span><button type="button" id="footer-guide">使用与费用说明</button></footer>
+  <footer class="wrap footer"><span><b>Kimu学长</b> · <span id="release-version">KIMU-1226A</span></span><button type="button" id="footer-guide">使用与费用说明</button></footer>
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="dialog-head"><p class="eyebrow"><span></span>课堂指南</p><button class="close" aria-label="关闭说明">×</button></div>
     <h2 id="guide-title">第一次用工作台</h2>
@@ -265,19 +305,22 @@
     <div class="guide-section"><h3>换成自己的课，再看一次</h3><p>把学员的问题和你要示范的那句话换成自己的，点「运行课堂练习」。这一步在浏览器里完成，不消耗模型额度。点结果下方的「保存记录」，以后从顶部「练习记录」找回当时的材料和结果。</p></div>
     <div class="guide-section"><h3>把材料交给 WorkBuddy</h3><p id="guide-ai" hidden></p><p>填好材料后点「复制给 WorkBuddy」，再粘贴到自己的 WorkBuddy 对话。结果在对话里查看，积分按你的 WorkBuddy 账号计量。</p></div>
     <div class="guide-section"><h3>从实拍素材开始剪辑</h3><p>在「内容创作」里选「日常口播剪辑」或「访谈视频剪辑」，生成任务书并下载对应的独立技能包。网页不接收原片。解压后，把任务书和本机素材位置交给能访问文件和终端的 Agent，由它检查环境、剪辑和导出。</p></div>
+    <div class="guide-section"><h3>Nova 学员交付</h3><p>从「入学六问」复制原文，在自己的私密对话里收集回复。点「成长手记」切换五个阶段，在「月度回望」试算每次核查日。技能包内有本地生成工具。飞书和定时任务需单独授权、配置及核验。</p></div>
     <div class="guide-section"><h3>学习与决策</h3><p>想共读一本书，可以发“Kimu 学习教练，带我读这段原文”。想比较两个方案，可以发“Kimu 圆桌会议，请从学员、老师和经营者的角度讨论是否扩班”。案例库练习只检索你贴入的脱敏记录。</p></div>
     <div class="guide-section"><h3>让学员跟着做</h3><p id="guide-share">下载练习页，把这个 HTML 文件发给学员。学员用电脑浏览器打开，就能离线练习。每个人的练习记录保存在自己的浏览器里。</p>
       <a class="outline download" href="./课堂练习页.html" download="Kimu学长-课堂练习页.html" data-download>下载可离线使用的练习页</a>
     </div>
   </dialog>
   <div id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./content-tools.js?v=1220b"></script>
-  <script src="./creator-tools.js?v=1220b"></script>
-  <script src="./studio-tools.js?v=1220b"></script>
-  <script src="./reasoning-tools.js?v=1220b"></script>
-  <script src="./viewpoint-tools.js?v=1220b"></script>
-  <script src="./evidence-tools.js?v=1220b"></script>
-  <script src="./catalog.js?v=1220b"></script>
-  <script src="./app.js?v=1220b"></script>
+  <script src="./content-tools.js?v=1226a"></script>
+  <script src="./creator-tools.js?v=1226a"></script>
+  <script src="./studio-tools.js?v=1226a"></script>
+  <script src="./reasoning-tools.js?v=1226a"></script>
+  <script src="./viewpoint-tools.js?v=1226a"></script>
+  <script src="./evidence-tools.js?v=1226a"></script>
+  <script src="./nova-samples.js?v=1226a"></script>
+  <script src="./nova-tools.js?v=1226a"></script>
+  <script src="./catalog.js?v=1226a"></script>
+  <script src="./app.js?v=1226a"></script>
 </body>
 </html>

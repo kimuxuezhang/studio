@@ -16,6 +16,9 @@
     script:"从学员听课的角度，检查稿件衔接、信息密度和口播节奏。"
   };
   const iconPaths = {
+    "nova-onboarding":["M4 5h24v18H15l-7 5v-5H4z M9 11h14 M9 16h9"],
+    "nova-journal":["M16 9q-7-5-13-2v19q6-3 13 1 7-4 13-1V7q-6-3-13 2v18 M7 13l5 1 M7 18l5 1 M21 14l4-1 M21 19l4-1"],
+    "nova-review":["M5 8h22v19H5z M11 4v7 M21 4v7 M5 14h22 M11 20l3 3 7-6"],
     "video-production": ["M9 4h14a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 16h18m-11-8 6 3-6 3zm-2 13h8m-8 3h5"],
     "daily-edit": ["M13 9a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm0 14a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 12l15 14M12 20 27 6"],
     "interview-edit": ["M4 5h16v12h-9l-5 4v-4H4zM9 10h6M23 12h5v11h-3v4l-5-4h-6v-3"],
@@ -27,6 +30,7 @@
     review: ["M5 5v22h23M10 23v-5m6 5v-9m6 9V11M8 14l6-5 4 1 8-6"]
   };
   const englishTitles = {
+    "nova-onboarding":"Intake Questions", "nova-journal":"Growth Journal", "nova-review":"Monthly Review",
     roundtable:"Expert Roundtable", "learning-coach":"Learning Coach", "concept-clarifier":"Concept Clarifier",
     "case-bank":"Case Bank", "business-diagnosis":"Business Model Check", "viewpoint-script":"Prompter Script",
     "counter-consensus-reasoning":"Counter-Consensus",
@@ -162,6 +166,7 @@
   function showTool(skill) {
     const header = crumb(skill.category) +
       '<div class="work-head">' + tile(skill) + '<div><h1>' + esc(skill.title) + '</h1><p>' + esc(skill.description) + '</p></div></div>';
+    if (skill.nova) { window.KimuNova.show(skill, header, { $, esc, packageHref, copyText, drawIcons }); return; }
     if (skill.id === "video-production") {
       showVideoProduction(skill, header);
       return;
@@ -391,6 +396,7 @@
       .then(() => intro.classList.remove("intro-entering"));
   }
   function route() {
+    clearTimeout(toastTimer); $("toast").hidden=true;
     const hash = location.hash.slice(1);
     const previous = current;
     current = hash.startsWith("tool/") ? skills.find(s => "tool/" + s.id === hash) : null;

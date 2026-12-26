@@ -1,9 +1,9 @@
 /* Classroom exercises are self-contained and can run with the network disconnected. */
 (function (root, factory) {
   const modules = root ? [root.KimuContentTools, root.KimuCreatorTools, root.KimuStudioTools,
-    root.KimuReasoningTools, root.KimuViewpointTools, root.KimuEvidenceTools]
+    root.KimuReasoningTools, root.KimuViewpointTools, root.KimuEvidenceTools, root.KimuNova]
     : [require("./content-tools.js"), require("./creator-tools.js"), require("./studio-tools.js"),
-      require("./reasoning-tools.js"), require("./viewpoint-tools.js"), require("./evidence-tools.js")];
+      require("./reasoning-tools.js"), require("./viewpoint-tools.js"), require("./evidence-tools.js"), require("./nova-tools.js")];
   const catalog = factory(modules);
   if (root) root.KimuCatalog = catalog;
   if (typeof module !== "undefined" && module.exports) module.exports = catalog;
@@ -13,6 +13,7 @@
   const groups = {
     "内容创作": {en:"Content Creation", slug:"content-creation", icon:"opening", color:"#efb861", tint:"#2c261c"},
     "课堂教学": {en:"Teaching Practice", slug:"teaching-practice", icon:"script", color:"#65d3be", tint:"#142d2a"},
+    "Nova 学员交付": {en:"Nova Journal",slug:"nova",icon:"nova-journal",color:"#f2b59c",tint:"#37271f"},
     "工作室经营": {en:"Studio Operations", slug:"studio-operations", icon:"offer", color:"#a8bde3", tint:"#1f2839"},
     "数据复盘": {en:"Performance Review", slug:"performance-review", icon:"review", color:"#d9a6b4", tint:"#30252d"},
     "学习与决策": {en:"Learning & Decisions", slug:"learning-decisions", icon:"topic", color:"#c5aff6", tint:"#28233b"}

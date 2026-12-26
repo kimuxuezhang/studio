@@ -1,0 +1,46 @@
+.hero h1 strong{font:italic 1.29em/.7 Georgia,serif;font-weight:bold;color:#a8522e;letter-spacing:-.055em}
+.hero h1{line-height:1.5}.hero{margin-bottom:31px}.hero .actions .solid svg{transform:rotate(0)}
+#highlights{margin-bottom:36px}#highlights .heading h2{display:flex;align-items:center;gap:11px;color:var(--ink)}
+#highlights .heading a{font-size:14px}#highlights .heading a svg{transform:rotate(90deg)}
+.moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.moment{--tone:#8d4f39;display:flex;align-items:flex-start;justify-content:flex-start;position:relative;gap:14px;padding:22px 22px 23px 18px;background:linear-gradient(123deg,#fbf0e6,#fdf8f1);border-radius:17px;text-align:left;transition:transform .16s,border-color .16s;border:1px solid #70413312}
+.badge{color:var(--tone,#925137)}.m1,.m4{--tone:#4b6860;background:linear-gradient(125deg,#e8efea,#f4f7f2)}
+.m2,.m5{--tone:#644e76;background:linear-gradient(130deg,#f0e9f1,#f8f4f6)}
+.m3{--tone:#ffe4bc;background:linear-gradient(127deg,#51375f,#795475);color:#fff}
+.moment.m3 .badge circle{opacity:.16}.moment.m3 .badge path:last-child{fill:#ffce96}
+.momentText{display:block}.momentText>*{display:block}.momentText small{font-size:13px;font-weight:520;letter-spacing:.02em;color:var(--tone);padding-right:19px}
+.momentText b{font:700 19px/1.55 var(--serif);letter-spacing:-.015em;margin:6px 0 8px;text-wrap:pretty}
+.momentText>span{font-size:14.5px;line-height:1.78;opacity:.88;text-wrap:pretty}
+.more{position:absolute;top:24px;right:17px;color:var(--tone);display:flex}.moment.m3 .more{color:#ffe4bc}
+@media(hover:hover){.moment:hover{filter:none;transform:translateY(-2px);border-color:#96736a88}}
+.story .dialogbar small{font:14px Georgia;letter-spacing:.08em;margin-left:8px}
+.story .read{padding:17px 32px 18px}.storyStamp{display:flex;align-items:center;color:var(--mid);gap:11px;font-size:14px;margin-bottom:10px}
+.story:not([open]){display:none}.story{background:var(--off);color:var(--fg);--tone:#8f5544}
+.story .read .lead,.story blockquote{font:600 19px/1.8 var(--serif);color:var(--ink);margin:0 0 17px}
+.story .read h2{margin-bottom:13px}.story blockquote{padding:15px 22px;background:var(--mist);border-radius:15px;font-size:18px}.story blockquote small{display:block;font:13px/1.5 'Microsoft YaHei',sans-serif;color:#76636c;margin-top:6px}
+.turn{padding:7px 5%;border-top:1px solid var(--line);display:flex;justify-content:space-between}.turn button{color:var(--ink);min-height:41px;font-size:14px}.turn button:first-child svg{transform:rotate(180deg)}
+.story .dialogbar{z-index:1}.story .origin svg{margin-top:3px}.story .origin{align-items:flex-start}
+#keepsake{margin:34px 0 41px;background:#fff;border:1px solid #ede1d6;border-radius:20px;overflow:hidden}
+.promise{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;padding:30px 38px;gap:74px;position:relative}
+.promise:after{content:"";position:absolute;top:17%;bottom:17%;left:50%;border-left:1px solid #dfd8d2}
+.promise a{display:flex;flex-direction:column;align-items:start;gap:6px;justify-content:start;color:#4d374d}
+.promise small{color:#89543e}.promise strong{font:700 23px/1.65 var(--serif);letter-spacing:-.01em}.promise p{font-size:15px;color:#595358}.promise a span{font-size:13px;display:flex;align-items:center;gap:8px;padding-top:5px;margin-top:auto}
+#keepsake .inscription{text-align:center;color:var(--ink);font:600 19px/1.7 var(--serif);background:#f5ede7;padding:16px 24px}
+#keepsake .inscription small{display:block;margin-top:4px;font:13px/1.7 'Microsoft YaHei',sans-serif;color:#795c66}
+aside .focus{background:#f1e9e6;color:var(--ink);order:2}aside .focus p,aside .focus button{color:var(--ink);border-color:#543d6533}aside .qt{display:none}
+footer{margin-top:33px}.hero .by{font-weight:500}.date,.entry{scroll-margin-top:7px}
+@media(max-width:1150px){.moment{gap:9px;padding:16px 15px}.moment .badge{width:38px;height:40px}.more{top:19px;right:12px}.momentText b{font-size:18px}}
+@media(max-width:980px){.moments{grid-template-columns:repeat(2,minmax(0,1fr))}.moment .badge{width:44px;height:44px}.promise{gap:46px;padding:23px}.promise strong{font-size:20px}}
+@media(max-width:630px){.moments{grid-template-columns:1fr;gap:10px}.hero{margin-bottom:24px}.hero .cover{padding-bottom:148px}.hero h1{font-size:clamp(23px,7.05vw,33px);margin:11px 0 10px}.hero .actions{margin-top:15px;gap:21px}.hero .by{font-size:13.5px}
+#highlights .heading h2{gap:7px;font-size:23px}#highlights .heading h2 svg{width:22px}#highlights .heading{margin-bottom:13px}#highlights .heading a{font-size:13px}
+.moment{gap:11px;padding:16px 15px 16px 12px;border-radius:15px}.moment .badge{width:47px;height:47px}.momentText small{font-size:12.5px}.momentText b{font-size:18px;margin:4px 0 5px;line-height:1.5}.momentText>span{font-size:14px;line-height:1.68}
+#highlights{margin-bottom:20px}.promise{grid-template-columns:1fr;gap:16px;padding:18px 20px}.promise:after{display:none}.promise>a+a{border-top:1px solid var(--line);padding-top:18px}
+#keepsake{margin:21px 0 30px}#keepsake .inscription{font-size:17px;padding:19px}
+.story .read{padding:14px 19px}.story .read p{font-size:15.5px;line-height:1.84;margin-bottom:14px}.story .read .lead,.story blockquote{font-size:17px}
+.storyStamp .badge{width:41px;height:41px}.story .read h2{font-size:22px}.storyStamp{font-size:13px}.story blockquote{padding:13px 15px}
+aside{display:flex;flex-direction:column;gap:15px}aside .facts{margin-top:0}.primary svg{display:block}.primary{min-height:36px}
+}
+@media(max-width:365px){.moment .badge{width:33px;height:34px}.momentText b{font-size:16.5px}.momentText small{font-size:12px}.hero .cover{padding-bottom:130px}.storyStamp{font-size:12px}.bar .logo{gap:5px}.logo span{padding-left:7px}.primary{padding:6px 9px}.primary svg{display:none}.hero .actions{gap:12px}.hero .actions button{font-size:13px}.hero h1{font-size:clamp(20px,7vw,25px)}}
+@media print{.moments .moment{display:flex;break-inside:avoid}.more,#highlights .heading a,.promise a span{display:none}.moments{grid-template-columns:1fr 1fr}#keepsake{break-inside:avoid}}
+
+.story .turn{position:sticky;bottom:0;z-index:2;background:var(--off)} .story .turn button{min-height:44px;padding:0 5px} .story .jump{min-height:44px} .story .related{gap:8px}
