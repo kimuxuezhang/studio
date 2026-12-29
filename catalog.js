@@ -39,6 +39,15 @@
 
   const skills = [
     {
+      id: "meeting-photo", title: "会议合影打码", category: "内容创作",
+      kimuName: "kimu-meeting-photo", packageName: "kimu-meeting-photo.zip", fields: [],
+      aliases: ["腾讯会议", "会议截图", "匿名", "遮名字", "打马赛克", "姓名脱敏", "动物头像", "美颜", "祛痘", "团辅", "线上课", "朋友圈"],
+      description: "保留你的名字，用小动物贴纸遮住其他人的姓名。可选轻修痘印，横竖截图都保留原尺寸。",
+      outputLabel: "逐张导出的原尺寸 PNG 合影",
+      materials: ["会议原图，可多张", "需要保留的显示名或位置，也可全部遮挡", "是否轻修痘印"],
+      instruction: "请用 kimu-meeting-photo 处理我提供的会议截图。逐张检查姓名条、发言提示和其他重名位置。按我指定的范围保留本人姓名，不确定时先问。先彻底清除其余姓名，再用动物头像遮挡，同一人在不同图里用同一贴纸。保留话筒、头像、五官、表情与布局。默认仅淡化明显痘印，可指定只打码。逐处放大查漏，按原尺寸分别导出扁平 PNG 副本，不覆盖原图，不代发。"
+    },
+    {
       id: "video-production", title: "口播上下分屏", category: "内容创作",
       description: "把横屏口播做成竖屏短视频。上半屏保留原声和人物，下半屏按讲解配图解、截图或动效。",
       outputLabel: "竖屏审片 MP4、SRT 和 ASS 字幕",

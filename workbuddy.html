@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0e12">
-  <meta name="description" content="Kimu学长技能工作台的 41 项技能规则。把本页链接和你的材料发给自己的 WorkBuddy，即可在对话里使用。">
+  <meta name="description" content="Kimu学长技能工作台的 42 项技能规则。把本页链接和你的材料发给自己的 WorkBuddy，即可在对话里使用。">
   <title>WorkBuddy 技能清单 · Kimu学长</title>
-  <link rel="stylesheet" href="./style.css?v=1226a">
+  <link rel="stylesheet" href="./style.css?v=1229a">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
@@ -34,6 +34,7 @@ Nova 学员交付包含入学六问、互动成长手记、月度回望。整包
 想听不同意见用圆桌会议，系统学主题或共读用学习教练，词义不清先做概念澄清，找依据或整理经历用案例库。
 咨询到报名的比例用招生漏斗检查（原经营诊断），判断赚钱方式、交付瓶颈或扩张时机用商业模式诊断。
 长课分成提词页用观点提词稿，核查流行说法和因果用反共识推理。只有选题、需要写短视频时用下方逐字稿规则。
+会议和团辅截图遮名用会议合影打码。保留指定姓名，其他人用动物贴纸遮名。可选轻修痘印，按原图尺寸交付 PNG。整包查阅 references/kimu-meeting-photo/method.md。
 已经拍好的单人讲解用日常口播剪辑，多人问答、访谈粗剪和独立切片用访谈视频剪辑。仅要把横屏 MP4 和同版 SRT 做成上下分屏时用口播上下分屏。先精剪再分屏时，先剪完口播，拿新成片和同版字幕做包装。
 网页上可以填写剪辑要求，生成发给本地 Agent 的任务书。出片须在本机使用素材和剪辑工具。独立包读 SKILL.md，工作室整包读 references/ 对应模块下的 method.md。
 纯对话可按本文执行。要用完整方法、案例库脚本、提词页校验或视频渲染，可下载<a class="method-link" href="./downloads/kimu-studio.zip" download>一人工作室技能包</a>。只有在拿到相应工具并实际运行后，才能报告已检索、写入、校验或导出。<h2>从主题写逐字稿和封面</h2>老师要从主题写短视频、口播或封面时，用这一组规则。可从零写，无需先交稿或提供两版标题。
@@ -45,6 +46,17 @@ Nova 学员交付包含入学六问、互动成长手记、月度回望。整包
     <section>
       <h2>内容创作</h2>
       <div class="buddy-skill-list">
+      <article class="buddy-skill" id="meeting-photo">
+        <h3><a href="./#tool/meeting-photo">会议合影打码</a></h3>
+        <p>保留你的名字，用小动物贴纸遮住其他人的姓名。可选轻修痘印，横竖截图都保留原尺寸。</p>
+        <dl>
+          <dt>需要的材料</dt><dd>会议原图，可多张、需要保留的显示名或位置，也可全部遮挡、是否轻修痘印</dd>
+          <dt>怎么运行</dt><dd>在能访问本地文件和终端的 WorkBuddy 或 Codex 中打开解压后的技能文件夹。提供会议原图，指定保留谁，支持只打码。用 Node.js 18+ 和 ImageMagick 7 合成。<br>
+          <a href="./downloads/kimu-meeting-photo.zip" download>下载技能包</a></dd>
+          <dt>技能规则</dt><dd>请用 kimu-meeting-photo 处理我提供的会议截图。逐张检查姓名条、发言提示和其他重名位置。按我指定的范围保留本人姓名，不确定时先问。先彻底清除其余姓名，再用动物头像遮挡，同一人在不同图里用同一贴纸。保留话筒、头像、五官、表情与布局。默认仅淡化明显痘印，可指定只打码。逐处放大查漏，按原尺寸分别导出扁平 PNG 副本，不覆盖原图，不代发。</dd>
+          <dt>产出</dt><dd>逐张导出的原尺寸 PNG 合影</dd>
+        </dl>
+      </article>
       <article class="buddy-skill" id="video-production">
         <h3><a href="./#tool/video-production">口播上下分屏</a></h3>
         <p>把横屏口播做成竖屏短视频。上半屏保留原声和人物，下半屏按讲解配图解、截图或动效。</p>

@@ -512,3 +512,10 @@ body:has(.nova-large[open]){overflow:hidden}
  .nova-dates .nova-tip{order:4}
  .nova-dates{gap:12px}
 }
+
+.photo-guide .animal-strip { display:flex; align-items:center; flex-wrap:wrap; gap:clamp(3px, 1vw, 10px); margin:17px 0 20px; }
+.photo-guide .animal-strip img { object-fit:contain; width:clamp(28px, 8vw, 38px); height:auto; }
+.photo-guide .animal-strip span { padding-inline-start:5px; color:var(--muted); font-size:.9rem; }
+.photo-guide .field[hidden] { display:none; }
+.photo-guide textarea,.photo-guide select,.photo-guide input { font-size:1rem; }
+.photo-guide select { appearance:auto; }
