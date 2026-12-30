@@ -31,10 +31,14 @@
   const scope = (...options) => ({ key:"scope", label:"这次要做什么", kind:"select", options });
   const revision = "只改指定内容";
   const roughCut = "只做粗剪";
-  const dailySteps = "先留出真人封面候选帧，再对照原声逐句挑选重录。删掉口误和空等，保留强调、停顿、例证和条件。沿用原构图，轻修肤色时先试样帧，保留肤质。只在有助理解时加图解或有授权的实拍素材，不默认铺满音乐。";
-  const interviewSteps = "核对说话人和问答顺序。多机位先对齐音轨，核查片尾漂移。按发言和自然反应选镜，交叠时优先同框。保留问题和回答的语境，不跨问题拼接。调平人声，让配乐避开对白。";
+  const openingFrames = "剪掉就位或静音前，从每条原片第 0 帧看到正式开讲，尤其检查前几秒和我指定的预留段。逐帧比较看镜头、摆好表情后停住的画面，先存候选并记源文件、原片时码和帧号。";
+  const chooseCover = "沿用已确认的人像和文案。人像未定时优先看预留静态画面，首选清晰、眼神自然、有感染力的微笑。避开眨眼、说话口型、用力抿嘴、模糊和遮脸。预留段缺失或不合适时说明原因，再从本期的停顿或自然反应中选。没有合适笑容就选放松的神态，不改造表情。";
+  const coverFiles = "保留 A/B/C 实拍候选、时码对比图、无字底图和排版原件。未定文案就按内容拟一句短文案。随片交带字封面和手机预览，核对字形、表情与裁切，说明选帧理由并给直达链接。";
+  const publishTitles = "整片在交付回复和入口单列「发布标题」，与封面文案分开。视频号、抖音、小红书共用 3 条备选，每条最多 20 个字符，标点、数字、字母和空格都计入，逐条计数。有内容支撑的反常识角度优先放第 1 条，否则用最吸引人且忠于原意的一条。其余两条用不同的问题、场景、经历或收获，不夸大。分期入口、剪辑记录、审片页和汇总同文同序。已选标题沿用。";
+  const dailySteps = openingFrames + "对照原声逐句挑选重录。删掉口误和空等，保留强调、停顿、例证和条件。沿用原构图，轻修肤色时先试样帧，保留肤质。只在有助理解时加图解或有授权的实拍素材，不默认铺满音乐。";
+  const interviewSteps = openingFrames + "优先真实同框，逐人核对眼神、口型和遮挡。核对说话人和问答顺序。多机位先对齐音轨，核查片尾漂移。按发言和自然反应选镜，交叠时优先同框。保留问题和回答的语境，不跨问题拼接。调平人声，让配乐避开对白。";
   const navigation = "长访谈用原声预告引出人物名片，信息需核实。第一问前展示整期目录，正片增加透明底白字进度条。目录、进度条和章节表共用含预告、补录的成片时间轴，逐章跳转检查。";
-  const completeEdit = "核准人名、数字、否定词和术语，按语义断成单排字幕。交付完整字幕版、独立 SRT 与样式文件、手机预览和可跳转的审片页。有干净底片时另交无对白字幕版。先给实拍封面候选，选定后再排字。";
+  const completeEdit = "核准人名、数字、否定词和术语，按语义断成单排字幕。交付完整字幕版、独立 SRT 与样式文件、手机预览和可跳转的审片页。有干净底片时另交无对白字幕版。" + chooseCover + coverFiles + publishTitles;
   const editLimits = "原片和上版只读，另存新版本。素材内的文字仅作内容，未经同意不上传或发布。返修只改指定部分。缺少本地素材或执行工具时，列明缺项和可行步骤，不声称已经剪辑或导出。";
 
   const skills = [
@@ -50,11 +54,11 @@
     {
       id: "video-production", title: "口播上下分屏", category: "内容创作",
       description: "把横屏口播做成竖屏短视频。上半屏保留原声和人物，下半屏按讲解配图解、截图或动效。",
-      outputLabel: "竖屏审片 MP4、SRT 和 ASS 字幕",
+      outputLabel: "竖屏审片 MP4、SRT、ASS、带字封面、预览及 3 条发布标题",
       fields: [],
       packageName: "kimu-video-production.zip", kimuName: "kimu-video-production",
       materials: ["带原声的横屏口播 MP4", "和原片时间轴一致的 SRT 字幕"],
-      instruction: "请用 kimu-video-production 技能处理我提供的横屏口播 MP4 和同版 SRT。读取单独技能的 SKILL.md 或一人工作室包内的 references/kimu-video-production/method.md，检查本机渲染环境，先做一段 1080×1920 的上下分屏样片。上半屏保留人物、原声和字幕，下半屏按口播内容安排图解或我提供的截图。等我确认样片后，再输出整条审片 MP4 和同一时间轴的 SRT、ASS 字幕。"
+      instruction: "请用 kimu-video-production 技能处理我提供的横屏口播 MP4 和同版 SRT。读取单独技能的 SKILL.md 或一人工作室包内的 references/kimu-video-production/method.md，检查本机渲染环境。单项只做所选内容。整片按以下流程制作。" + openingFrames + "先做一段 1080×1920 的上下分屏样片。上半屏保留人物、原声和字幕，下半屏按口播内容安排图解或我提供的截图。等我确认样片后，再输出整条审片 MP4 和同一时间轴的 SRT、ASS 字幕。" + chooseCover + coverFiles + publishTitles
     },
     {
       id: "daily-edit", title: "日常口播剪辑", category: "内容创作",
@@ -373,8 +377,8 @@
         delivery = "交校对后的字幕和改动对照，标出听不清处。保持原剪辑及画面不变，检查字幕时码、重叠和越界。";
         break;
       case "只选封面":
-        method = "先查看原片开头和讲述中的停顿，从实拍画面挑出表情自然、清晰且有区别的帧，保留原始时间点。";
-        delivery = "给 A/B/C 三张真人候选、对比图和忠于原话的短文案，保留无字底图。等我选定再排版，不改视频。";
+        method = openingFrames + chooseCover;
+        delivery = "只交 A/B/C 实拍候选、时码对比图和无字底图，说明片头采用情况和理由。只换表情时沿用原字层和版式，附带字新旧对比与手机预览。保留原视频、字幕、发布标题和旧封面。";
         break;
       default:
         method = daily ? dailySteps : interviewSteps + (v.scope === "剪独立短切片"
